@@ -1,6 +1,32 @@
 /** Published posts only. Dates and URLs checked against Buffer and LinkedIn. */
 export const linkedinPosts = [
   {
+    "published": "2026-11-03",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7523255264016269313/",
+    "language": "de",
+    "de": {
+      "title": "Technisches Urteilsvermögen im Review üben",
+      "summary": "Im Mentoring-Review erklärt der Junior eine Zugriffsgrenze und ergänzt einen Test, der einen Berechtigungsfehler im generierten Code vor der Korrektur nachweist."
+    },
+    "en": {
+      "title": "Practising engineering judgement in a review",
+      "summary": "In a mentoring review, a junior engineer explains an access boundary and writes a test that exposes an access-control bug in generated code before the fix."
+    }
+  },
+  {
+    "published": "2026-11-02",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7523075850695708672/",
+    "language": "de",
+    "de": {
+      "title": "Fachlogik für mehrere Agenten wiederverwenden",
+      "summary": "Vertrieb und Support können dieselbe Nutzungsberechtigung über einen gemeinsamen Dienst prüfen. Das Fachteam pflegt die Regel; das Plattformteam betreibt den Dienst."
+    },
+    "en": {
+      "title": "Reusing business rules across agents",
+      "summary": "Sales and support can check the same entitlement through a shared service. The domain team owns the rule; the platform team operates the service."
+    }
+  },
+  {
     published: "2026-10-27",
     url: "https://www.linkedin.com/posts/pgiessler_agentengineering-softwarearchitektur-share-7520718550966145024-MbYn/",
     language: "de",

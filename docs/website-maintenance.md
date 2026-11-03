@@ -4,7 +4,7 @@
 
 Maintain Pascal’s positioning as Principal AI & AI Lead, Mentor and Strategic Advisor, with Ex-CTO and Stealth CEO as explicitly approved supporting roles on the website, with useful technical writing for AI leaders, CTOs and Engineering Leads. Check on Tuesday and Friday at 10:00 Europe/Berlin. Friday also reviews navigation, metadata, content age and any accessible analytics. This is periodic editorial maintenance of a static site, not a real-time news feed.
 
-The recurring task is a heartbeat in the existing Codex conversation. Do not create a second task with the same purpose. Keep the existing Monday LinkedIn drafts and every-two-day comment tasks unchanged.
+The recurring task is a heartbeat in the existing Codex conversation. Do not create a second task with the same purpose. Keep the existing Monday LinkedIn drafts and the daily 19:00 Europe/Berlin comment task unchanged. The comment cadence was changed by Pascal on 1 November 2026.
 
 ## Sources and publication policy
 
