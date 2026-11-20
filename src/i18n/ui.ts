@@ -147,6 +147,11 @@ export function getLocalizedPath(currentPath: string, targetLang: Lang): string 
   const stripped = currentPath.replace(/^\/de(\/|$)/, '/');
   const normalized = stripped === '' ? '/' : stripped;
 
+  // Astro emits the default locale's error page as a file for static hosting.
+  if (['/404', '/404/', '/404.html'].includes(normalized)) {
+    return targetLang === defaultLang ? '/404.html' : '/de/404/';
+  }
+
   const base = targetLang === defaultLang
     ? normalized
     : normalized === '/' ? '/de/' : `/de${normalized}`;

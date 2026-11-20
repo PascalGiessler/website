@@ -31,8 +31,10 @@ const jsonLdBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 const metaTitle = title ? (title.includes("Pascal Giessler") ? title : `${title} | Pascal Giessler`) : t("meta.siteTitle");
 const metaDescription = description || t("meta.defaultDescription");
 const metaKeywords = keywords || "Pascal Giessler, Cognitive Debt, Cognitive Debt Maturity Model, souveräne KI, Sovereign AI, Agentic AI, Agentic Engineering, Agentic Harness, Loop Engineering, Context Engineering, AI-Native Transformation, Principal AI, AI Lead, AI Leadership, Mentor, Strategic Advisor, EU AI Act, GraphRAG, RAG, MCP, KI Strategie, KIT Karlsruhe, Freiburg, DACH, Deutschland";
-const canonicalUrl = Astro.url.href;
 const siteOrigin = Astro.site ? Astro.site.origin : "https://pascal-giessler.de";
+const canonicalUrl = Astro.url.pathname === "/404/"
+  ? new URL(getLocalizedPath(Astro.url.pathname, lang), siteOrigin).href
+  : Astro.url.href;
 // Essays and atoms exist in one language only, so they get no hreflang pair:
 // pointing at a counterpart that does not exist is worse than pointing nowhere.
 const singleLanguage = isSingleLanguageRoute(Astro.url.pathname);

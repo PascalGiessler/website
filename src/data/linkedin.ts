@@ -1,6 +1,58 @@
 /** Published posts only. Dates and URLs checked against Buffer and LinkedIn. */
 export const linkedinPosts = [
   {
+    published: "2026-11-17",
+    url: "https://www.linkedin.com/feed/update/urn:li:share:7528328732428685312/",
+    language: "de",
+    de: {
+      title: "Welche Preisänderung war freigegeben?",
+      summary: "Ein Agent ergänzt nach der Freigabe ein weiteres Produkt. Vor der Ausführung muss das System prüfen, ob der Änderungssatz dem freigegebenen Stand entspricht und die erwarteten Ausgangspreise noch gelten.",
+    },
+    en: {
+      title: "Which price change was approved?",
+      summary: "An agent adds a product after approval. Before applying the changes, the system must check that they match the approved version and that the expected starting prices still apply.",
+    },
+  },
+  {
+    published: "2026-11-16",
+    url: "https://www.linkedin.com/feed/update/urn:li:share:7528153022535954432/",
+    language: "de",
+    de: {
+      title: "Was kostet ein akzeptierter Patch?",
+      summary: "Für den Vergleich zweier Copilot-Fusion-Konfigurationen setzt der Beitrag dieselben Tickets an. In die Kosten pro akzeptiertem Patch fließen auch gescheiterte Modellläufe, Review und Nacharbeit ein.",
+    },
+    en: {
+      title: "What does an accepted patch cost?",
+      summary: "The post proposes comparing two Copilot Fusion configurations on the same tickets. The cost per accepted patch includes failed model runs, review and rework.",
+    },
+  },
+  {
+    published: "2026-11-12",
+    url: "https://www.linkedin.com/feed/update/urn:li:share:7526516817847033856/",
+    language: "de",
+    de: {
+      title: "Was sich beim Modellwechsel im Agenten ändert",
+      summary: "Ein neues Modell löst eine Aufgabe besser und ruft dabei ein unnötiges Werkzeug auf. Der Beitrag zeigt, wie Teams beide Modellversionen anhand derselben Aufgaben vergleichen und vorab festlegen, welche Abweichungen einen Rollout verhindern.",
+    },
+    en: {
+      title: "What changes when an agent switches models",
+      summary: "A new model solves a task better while calling a tool it does not need. The post explains how teams can compare both versions on the same tasks and decide in advance which regressions should block a rollout.",
+    },
+  },
+  {
+    published: "2026-11-09",
+    url: "https://www.linkedin.com/feed/update/urn:li:share:7525664101520306176/",
+    language: "de",
+    de: {
+      title: "Was Teams aus einem Kundenhinweis machen können",
+      summary: "Im Beispiel verbinden Vertrieb, Service und Produktentwicklung ihr Wissen, um gemeinsam über eine Produktverbesserung zu entscheiden. KI kann helfen, die Informationen dafür zusammenzutragen.",
+    },
+    en: {
+      title: "How teams can act on customer feedback together",
+      summary: "In this example, sales, support and product development pool what they know to decide on a product improvement. AI can help them gather the information they need.",
+    },
+  },
+  {
     "published": "2026-11-03",
     "url": "https://www.linkedin.com/feed/update/urn:li:activity:7523255264016269313/",
     "language": "de",
