@@ -18,6 +18,7 @@ export const ui = {
     'lang.htmlAttr': 'en',
 
     'nav.about': 'About',
+    'nav.speaker': 'Speaking',
     'nav.writing': 'Writing',
     'nav.publications': 'Publications',
     'nav.series': 'Series',
@@ -58,6 +59,7 @@ export const ui = {
     'lang.htmlAttr': 'de',
 
     'nav.about': 'Über mich',
+    'nav.speaker': 'Vorträge',
     'nav.writing': 'Schreiben',
     'nav.publications': 'Publikationen',
     'nav.series': 'Serien',

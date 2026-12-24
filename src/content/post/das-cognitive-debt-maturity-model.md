@@ -24,7 +24,7 @@ Das CDMM ist dieses Instrument. Es ist keine Ansammlung von Tools, sondern eine 
 ### Level 0 — Black-Box-abhängig
 Die Organisation nutzt AI-Ausgaben, ohne sie erklären zu können. „Das Modell sagt X" ist das Ende der Argumentation, nicht der Anfang.
 - **Symptom:** Niemand kann eine einzelne Entscheidung rekonstruieren. Vertrauen ersetzt Prüfung.
-- **Zins:** Volle Haftung bei fehlender Nachvollziehbarkeit. Bei einem Audit oder Schadensfall steht die Organisation ohne Begründung da. Für Hochrisiko-Systeme ist das ab August 2026 kein Komfort-, sondern ein Rechtsproblem: Die EU-KI-Verordnung verlangt eine automatische Protokollierung der Ereignisse über die Lebensdauer des Systems, Nachvollziehbarkeit wird zur Pflicht.[^2]
+- **Zins:** Volle Haftung bei fehlender Nachvollziehbarkeit. Bei einem Audit oder Schadensfall steht die Organisation ohne Begründung da. Nach Art. 12 der EU-KI-Verordnung müssen Hochrisiko-KI-Systeme relevante Ereignisse über die Lebensdauer des Systems automatisch protokollieren können. Das gilt grundsätzlich ab dem 2. Dezember 2027 für Systeme nach Art. 6 Abs. 2 und Anhang III und ab dem 2. August 2028 für Systeme nach Art. 6 Abs. 1 und Anhang I (Art. 113 Buchst. c).[^2]
 - **Weg nach Level 1:** Cognitive Debt **benennen**, die Lücke sichtbar machen, eine erste Inventur der AI-Entscheidungspfade.
 
 ### Level 1 — Bewusst
@@ -88,4 +88,4 @@ AI-Architektur, die der Organisation gehört: nachvollziehbar, exit-fähig, EU-a
 
 [^1]: Kosmyna, N., Hauptmann, E., Yuan, Y. T., Situ, J., Liao, X.-H., Beresnitzky, A. V., Braunstein, I., & Maes, P. (2025). *Your Brain on ChatGPT: Accumulation of Cognitive Debt when Using an AI Assistant for Essay Writing Task.* MIT Media Lab, arXiv:2506.08872. <https://arxiv.org/abs/2506.08872>
 
-[^2]: Europäische Union: *Verordnung (EU) 2024/1689 (KI-Verordnung), Art. 12 — Aufzeichnungspflichten.* Hochrisiko-KI-Systeme müssen Ereignisse (Logs) über ihre Lebensdauer automatisch aufzeichnen (Nachvollziehbarkeit/Audit); Geltung ab 2. August 2026. <https://artificialintelligenceact.eu/article/12/>
+[^2]: Europäische Union: *Verordnung (EU) 2024/1689 (KI-Verordnung)*, [Art. 12 (Aufzeichnungspflichten)](https://ai-act-service-desk.ec.europa.eu/de/ai-act/article-12) und [Art. 113 Buchst. c (Geltungsbeginn)](https://ai-act-service-desk.ec.europa.eu/de/ai-act/article-113).

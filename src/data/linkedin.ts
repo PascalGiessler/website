@@ -1,6 +1,149 @@
 /** Published posts only. Dates and URLs checked against Buffer and LinkedIn. */
 export const linkedinPosts = [
   {
+    published: "2026-12-22",
+    url: "https://www.linkedin.com/feed/update/urn:li:share:7541012349617627136/",
+    language: "de",
+    de: {
+      title: "Wer entscheidet über die Form der Fahrzeugfront?",
+      summary: "Mazda nutzt KI, um den Luftwiderstand verschiedener Entwürfe zu untersuchen. Ich würde Design, Aerodynamik und Fertigung gemeinsam über die Form der Fahrzeugfront entscheiden lassen. Die Produktleitung legt fest, welche Zielkonflikte das Team selbst lösen darf.",
+    },
+    en: {
+      title: "Who decides on the shape of a car’s front end?",
+      summary: "Mazda uses AI to explore how different designs affect drag. I’d put designers, aerodynamicists and manufacturing engineers on one team to choose the shape of the front end. Product leadership would decide which trade-offs the team can make on its own.",
+    },
+  },
+  {
+    published: "2026-12-21",
+    url: "https://www.linkedin.com/feed/update/urn:li:share:7540649891371589632/",
+    language: "de",
+    de: {
+      title: "Wie KI eine fehlende Schnittstelle zementieren kann",
+      summary: "Überträgt ein KI-Agent Daten zwischen zwei Anwendungen, spart eine spätere Schnittstelle auf dem Papier kaum noch Zeit. Vor der Automatisierung würde ich den Fachbereich fragen, wer die Daten im zweiten System überhaupt noch nutzt.",
+    },
+    en: {
+      title: "How AI can make a missing integration harder to justify",
+      summary: "Once an AI agent copies data between two applications, building an integration appears to save little additional time. Before automating the handoff, I’d ask who still uses the data in the second system.",
+    },
+  },
+  {
+    published: "2026-12-19",
+    url: "https://www.linkedin.com/feed/update/urn:li:share:7540091235907080192/",
+    language: "de",
+    de: {
+      title: "Rattle und der Wert der Spezifikation",
+      summary: "Mit Rattle hat Anthropic für drei zlib-Implementierungen nachgewiesen, dass sie dieselbe Spezifikation erfüllen. Bevor ich einen Coding-Agenten eine Komponente neu schreiben lasse, möchte ich wissen, welche Zusagen an Kunden nur im Code stehen. Der Agent darf diese Zusagen nicht ändern.",
+    },
+    en: {
+      title: "Rattle and the value of a specification",
+      summary: "Anthropic used Rattle to prove that three zlib implementations meet the same specification. Before I let a coding agent rewrite a component, I want to know which promises to customers exist only in the code. The agent has no authority to change those promises.",
+    },
+  },
+  {
+    published: "2026-12-17",
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7539200401204506625/",
+    language: "de",
+    de: {
+      title: "Wo hilft ein Sprachmodell bei einer Erstattung?",
+      summary: "Ein Sprachmodell kann im Antrag fehlende Angaben erkennen. Der Code prüft Betragsgrenzen und Berechtigungen. Nach einem Abbruch muss der Workflow klären, ob das System die Zahlung bereits ausgelöst hat.",
+    },
+    en: {
+      title: "Where can a language model help with a refund?",
+      summary: "A language model can flag missing information in a refund request. Code checks payment limits and permissions. If the workflow stops unexpectedly, it must check whether the system has already initiated the payment before it resumes.",
+    },
+  },
+  {
+    published: "2026-12-15",
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7538475641336270848/",
+    language: "de",
+    de: {
+      title: "Wie viel später darf die Lieferung kommen?",
+      summary: "Ein Team will die Kosten der Kapazitätsplanung senken. Der Fachbereich muss entscheiden, wie weit sich Liefertermine dafür verschieben dürfen. Ändert sich das Ziel, muss das Team auch die Referenzfälle für die Evaluation überarbeiten.",
+    },
+    en: {
+      title: "How late can a delivery be?",
+      summary: "A team wants to cut costs in capacity planning. The people responsible for delivery commitments have to decide how much delay they can accept. If the goal changes, the team needs to revise its evaluation cases too.",
+    },
+  },
+  {
+    published: "2026-12-10",
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7536663751765217280/",
+    language: "de",
+    de: {
+      title: "Der 31. Februar als Testfall",
+      summary: "Ein regulärer Ausdruck kann die Schreibweise von „31.02.2026“ akzeptieren. Auch ein Sprachmodell kann das unmögliche Datum plausibel erklären. Vor der Weiterverarbeitung muss eine Kalenderprüfung den Wert zurückweisen.",
+    },
+    en: {
+      title: "February 31 as a test case",
+      summary: "A regular expression can accept the format of “31.02.2026”. A language model can even give a plausible explanation for the impossible date. A calendar check should reject it before the system uses it.",
+    },
+  },
+  {
+    published: "2026-12-03",
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7534127004347039744/",
+    language: "de",
+    de: {
+      title: "Was gehört in die Übergabe zwischen Coding-Agenten?",
+      summary: "Bevor Backend und Frontend parallel entstehen, legt das Team fest, was am neuen Endpunkt geprüft und übergeben wird. Dazu gehören das Antwortformat und ein Beispiel für eine leere Antwort. Eine zuständige Person prüft anschließend, ob der gemeinsame Ablauf funktioniert.",
+    },
+    en: {
+      title: "What should one coding agent hand over to the next?",
+      summary: "Before backend and frontend work starts in parallel, the team agrees what to check and hand over for a new endpoint. That includes the response format and an example of an empty response. One person is responsible for testing the two parts together.",
+    },
+  },
+  {
+    published: "2026-12-01",
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7533402175201529856/",
+    language: "de",
+    de: {
+      title: "Was löst eine Stornierung aus?",
+      summary: "Am Beispiel einer Stornierung zeigt der Beitrag, welche fachlichen Folgen eine API für Agenten beschreiben sollte. Das Zielsystem muss auch bei wiederholten oder vertauschten Aufrufen verhindern, dass insgesamt zu viel erstattet wird.",
+    },
+    en: {
+      title: "What happens when an agent cancels an order?",
+      summary: "An order cancellation illustrates why an API should describe the business effects of each call. The system handling refunds must enforce the total amount allowed, even if calls are repeated or arrive in a different order.",
+    },
+  },
+  {
+    published: "2026-11-27",
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7532036494111232000/",
+    language: "de",
+    de: {
+      title: "Ist die Spezifikation ohne Planungschat verständlich?",
+      summary: "Zwei gleichnamige Uploads machen eine offene Anforderung sichtbar. Ein neuer Agent liest die Spezifikation und die darin genannten Codestellen. Daraus soll er ableiten, welche Datei der alte Link nach dem zweiten Upload öffnen soll.",
+    },
+    en: {
+      title: "Does the specification stand on its own?",
+      summary: "Two uploads with the same filename expose a missing requirement. A fresh agent reads the specification and the code it references. From those alone, it should be able to tell which file the original link is meant to open after the second upload.",
+    },
+  },
+  {
+    published: "2026-11-26",
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7531590224070766592/",
+    language: "de",
+    de: {
+      title: "Wann ist ein Kapazitätsplan gut genug?",
+      summary: "Bei einer Kapazitätsplanung war die agentische Lösung schneller umgesetzt. Die Evals zeigten für die geprüften Fälle eine akzeptable Lösungsgüte. Der Beitrag erklärt, warum die Einhaltung der Kapazitätsgrenzen und die Güte des Plans getrennt bewertet werden müssen.",
+    },
+    en: {
+      title: "When is a capacity plan good enough?",
+      summary: "In a capacity planning project, an agent-based approach took less time to implement. Evaluations showed acceptable plan quality on the cases tested. The post explains why meeting capacity limits and judging the quality of a plan are separate checks.",
+    },
+  },
+  {
+    published: "2026-11-23",
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7530569693137399808/",
+    language: "de",
+    de: {
+      title: "Vom Wartungshinweis zum Werkstatttermin",
+      summary: "Aus einem Bericht über BMWs frühzeitige Wartungserkennung leitet der Beitrag einen möglichen Serviceablauf ab. App und Kundenservice würden dieselbe Terminsuche nutzen. Das Werkstattsystem würde die Buchung bestätigen.",
+    },
+    en: {
+      title: "From a maintenance alert to a service booking",
+      summary: "A report on how BMW detects maintenance needs early is the starting point for a proposed service workflow. The app and customer support would use the same appointment search. The workshop scheduling system would confirm the booking.",
+    },
+  },
+  {
     published: "2026-11-17",
     url: "https://www.linkedin.com/feed/update/urn:li:share:7528328732428685312/",
     language: "de",

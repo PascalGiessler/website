@@ -1,0 +1,324 @@
+---
+interface Props { lang: "de" | "en" }
+const de = Astro.props.lang === "de";
+const plans = [
+  { end: 14, runs: ["A","change","B"], label: de ? "A von 8 bis 11 Uhr, dann umrüsten, B von 12 bis 14 Uhr." : "A from 08:00 to 11:00, changeover, B from 12:00 to 14:00." },
+  { end: 11, runs: ["change","B","change","A"], label: de ? "Sofort umrüsten, B von 9 bis 11 Uhr, zurückrüsten, A von 12 bis 15 Uhr." : "Change over, B from 09:00 to 11:00, change back, A from 12:00 to 15:00." },
+];
+const scenarios = [
+  { hour: 16, title: de ? "Plan 1 reicht." : "Plan 1 works.",
+    body: de ? "Beide Pläne sind pünktlich. Wenn der Kunde von einer früheren Fertigstellung nichts hat, würde ich die zusätzliche Stunde fürs Umrüsten sparen." : "Both plans meet the deadlines. If finishing earlier makes no difference to the customer, I’d save the extra hour of changeover time." },
+  { hour: 12, title: de ? "Nur Plan 2 passt." : "Only plan 2 works.",
+    body: de ? "In Plan 1 wird B zwei Stunden zu spät fertig. Jetzt lohnt sich die zusätzliche Rüststunde. Der zweite Plan hält beide Zusagen ein." : "Plan 1 finishes B two hours late. The extra hour spent changing over is now worth it. Plan 2 keeps both commitments." },
+  { hour: 10, title: de ? "Keiner passt." : "Neither plan works.",
+    body: de ? "Selbst wenn wir sofort umrüsten, ist B erst um 11 Uhr fertig. Ich würde den Konflikt an die Auftragsplanung zurückgeben. Sie kann weitere Kapazitäten prüfen oder mit dem Vertrieb einen neuen Termin klären." : "Even if we switch immediately, B won’t be ready until 11:00. I’d send this back to the planners. They can look for additional capacity or discuss a new deadline with Sales." }
+];
+---
+<div class="demo">
+  <div class="meta">{de ? "Gedankenexperiment · Fiktive Schichtpläne" : "Thought experiment · Fictional shift plans"}</div>
+  <h3>{de ? "Wann lohnt es sich, die Serie zu unterbrechen?" : "When should we interrupt a production run?"}</h3>
+  <p>{de ? "Es ist 8 Uhr. Die Maschine braucht für Serie A noch drei Stunden, für B zwei. Jeder Wechsel kostet eine Stunde. A muss bis 16 Uhr fertig sein. Der Zustand der Maschine am Schichtende spielt hier keine Rolle." : "It’s 08:00. The machine needs three more hours to finish A and two hours for B. Each changeover takes an hour. A is due by 16:00. The machine’s final setup doesn’t matter in this example."}</p>
+  <fieldset>
+    <legend>{de ? "Verbindlicher Termin für B" : "Deadline for B"}</legend>
+    {scenarios.map(({hour},i) => <label><input name="deadline" type="radio" value={hour} checked={i===0} />{hour}{de ? " Uhr" : ":00"}</label>)}
+  </fieldset>
+  <div class="graph">
+    <div class="axis" aria-hidden="true"><div class="ticks">{Array.from({ length: 9 }, (_, i) => <span>{String(i+8).padStart(2,"0")}</span>)}</div></div>
+    {plans.map(({runs,label,end},i) =>
+      <div class="row">
+        <span>Plan {i+1}</span>
+        <div class="track" role="img" aria-label={label}>
+          {runs.map(run => run === "change" ? <div class="swap"></div> : <div class:list={["run",run.toLowerCase()]}>{run}</div>)}
+          <div class="flag"></div>
+        </div>
+        <div class="status">
+          {scenarios.map(({hour}) => <span class:list={["at-"+hour, {late: end>hour}]}>
+            {end>hour ? (de ? `B ${end-hour} Std. zu spät` : `B is ${end-hour}h late`) : (de ? `B fertig um ${end} Uhr` : `B ready at ${end}:00`)}
+          </span>)}
+        </div>
+      </div>
+    )}
+    <div class="key"><span><i class="swatch"></i>{de ? "Umrüsten" : "Changeover"}</span><span><i class="marker"></i>{de ? "Termin für B" : "Deadline for B"}</span></div>
+  </div>
+  <div id="result" aria-live="polite" aria-atomic="true">
+    {scenarios.map(({hour,title,body}) => <div class={"at-"+hour}><strong>{title}</strong><p>{body}</p></div>)}
+  </div>
+</div>
+<style>
+  .demo {
+    background: #171510;
+    padding: clamp(22px, 4vw, 60px);
+    margin-top: 54px;
+  }
+  .demo h3 {
+    font-size: clamp(34px, 3.8vw, 54px);
+    max-width: 19em;
+    margin-block: 17px;
+  }
+  .demo p {
+    max-width: 67ch;
+  }
+  fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    border: 0;
+    margin: 29px 0 0;
+    padding: 0;
+    gap: 10px;
+  }
+  legend {
+    font-size: 16px;
+    color: var(--quiet);
+    margin-bottom: 10px;
+  }
+  label {
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    border: 1px solid #726656;
+    padding: 12px 19px;
+    font-size: 16px;
+    gap: 10px;
+  }
+  input {
+    margin: 0;
+    accent-color: var(--ink);
+    width: 16px;
+    height: 16px;
+  }
+  label:has(:checked) {
+    background: var(--fg);
+    border-color: var(--fg);
+    color: var(--ink);
+  }
+  label:has(:focus-visible) {
+    outline: 2px solid var(--c);
+    outline-offset: 4px;
+  }
+  input:focus-visible {
+    outline: none;
+  }
+  .graph {
+    margin-top: 32px;
+    position: relative;
+    border-block: 1px solid #514738;
+    padding: 17px 0;
+  }
+  .axis,
+  .row {
+    display: grid;
+    grid-template-columns: 100px 1fr 160px;
+    gap: 30px;
+    align-items: center;
+  }
+  .ticks {
+    grid-column: 2/3;
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    font-size: 12px;
+    letter-spacing: 0;
+    color: #d5c9b9;
+    font-family: "JetBrains Mono", monospace;
+  }
+  .row {
+    margin: 24px 0 14px;
+  }
+  .track {
+    display: flex;
+    position: relative;
+    height: 48px;
+    align-items: stretch;
+    background: repeating-linear-gradient(to right, #443c32 0, #443c32 1px, transparent 1px, transparent 12.5%);
+  }
+  .run {
+    display: grid;
+    place-items: center;
+    background: #e6decf;
+    color: #15110c;
+    font-weight: 500;
+  }
+  .b {
+    background: var(--c);
+  }
+  .swap,
+  .swatch {
+    background: repeating-linear-gradient(-55deg, #332e24, #332e24 3px, #a29681 3px, #a29681 4px);
+  }
+  .swap {
+    width: 12.5%;
+  }
+  .flag {
+    position: absolute;
+    z-index: 1;
+    right: 0;
+    top: -14px;
+    height: calc(100% + 28px);
+    width: 2px;
+    background: #ffedc9;
+    box-shadow: 0 0 0 1px #34241a;
+    transition: right 0.35s;
+  }
+  .flag:before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: -4px;
+    border-top: 6px solid #fff1d2;
+    border-inline: 5px solid transparent;
+  }
+  .status {
+    color: var(--c);
+    font-size: 16px;
+    text-align: right;
+  }
+  .key {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    color: var(--quiet);
+    margin-top: 22px;
+  }
+  .key span {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .swatch {
+    width: 21px;
+    height: 14px;
+    display: inline-block;
+  }
+  .marker {
+    height: 17px;
+    border-left: 2px solid #ffe1bb;
+  }
+  #result {
+    margin-top: 38px;
+  }
+  #result strong {
+    font: 500 clamp(31px, 3vw, 46px)/1 var(--serif);
+    color: var(--c);
+    letter-spacing: -0.035em;
+  }
+  #result p {
+    font-size: 18px;
+  }
+
+  .meta {
+    font:
+      400 12px/1.5 "JetBrains Mono",
+      monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--c);
+  }
+  h3 {
+    font: 500 2rem/1.05 var(--serif);
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  p {
+    color: var(--quiet);
+    text-wrap: pretty;
+  }
+  .a {
+    width: 37.5%;
+  }
+  .b {
+    width: 25%;
+  }
+  .late {
+    color: #ffab98;
+  }
+
+  .at-10,
+  .at-12 {
+    display: none;
+  }
+  .demo:has([value="12"]:checked) .at-16,
+  .demo:has([value="10"]:checked) .at-16 {
+    display: none;
+  }
+  .demo:has([value="12"]:checked) .flag {
+    right: 50%;
+  }
+  .demo:has([value="10"]:checked) .flag {
+    right: 75%;
+  }
+  .demo:has([value="12"]:checked) .at-12,
+  .demo:has([value="10"]:checked) .at-10 {
+    display: var(--show, block);
+  }
+  #result {
+    --show: grid;
+  }
+  #result > div {
+    grid-template-columns: 31% 1fr;
+    gap: 4%;
+  }
+  .at-16 {
+    display: var(--show, block);
+  }
+  @media (max-width: 980px) {
+    .axis,
+    .row {
+      grid-template-columns: 60px 1fr 126px;
+      gap: 22px;
+    }
+  }
+  @media (max-width: 780px) {
+    #result {
+      --show: block;
+    }
+    #result p {
+      margin-top: 16px;
+    }
+    .axis,
+    .row {
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    .row {
+      margin: 12px 0 0;
+    }
+    .track {
+      grid-row: 2;
+      grid-column: 1/3;
+      height: 36px;
+    }
+    .flag {
+      top: -3px;
+      height: calc(100% + 6px);
+    }
+    .ticks {
+      grid-column: span 2;
+    }
+    .status {
+      font-size: 14px;
+    }
+    .key {
+      gap: 12px;
+      font-size: 12px;
+    }
+    .demo {
+      padding: 24px 19px;
+      margin-inline: -3vw;
+    }
+    .ticks {
+      font-size: 10px;
+    }
+    label {
+      font-size: 15px;
+      padding: 12px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flag {
+      transition: none;
+    }
+  }
+</style>

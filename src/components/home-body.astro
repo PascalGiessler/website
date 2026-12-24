@@ -1,187 +1,521 @@
 ---
-import PostsLoop from "./posts-loop.astro";
+import "@fontsource/cormorant/500-italic.css";
 import LinkedInPosts from "./linkedin-posts.astro";
 import SubscribeCTA from "./subscribe-cta.astro";
-import { PROFILE } from "../data/entity";
+import ShiftComparison from "./shift-comparison.astro";
+import { linkedinPosts } from "../data/linkedin";
+import { PROFILE, ROLE, SUBSTACK } from "../data/entity";
 import { home } from "../data/home";
-import { tools } from "../data/tools";
-interface Props { lang: "en" | "de"; }
-const { lang } = Astro.props as Props;
+
+interface Props { lang: "en" | "de" }
+const { lang } = Astro.props;
 const c = home[lang];
 const de = lang === "de";
-const toolBase = de ? "/de/tools/" : "/tools/";
-const sorted = [...tools].sort((a, b) => a.position - b.position);
+const base = de ? "/de/" : "/";
+const planning = linkedinPosts.find(post => post.url.includes("7531590224070766592"));
+const refund = linkedinPosts.find(post => post.url.includes("7539200401204506625"));
+const lines = Array.from({length: 38}, (_, i) => i / 37);
 ---
-
-<main class="home-page">
-  <section class="home-hero page-width">
-    <div class="home-hero__copy">
-      <h1>{c.titleLead} <em>{c.titleAccent}</em></h1>
-      <div class="home-hero__roles">
-        <p>{c.eyebrow}</p>
-        <p>{PROFILE[lang].entrepreneurialLine}</p>
-      </div>
-      <p class="home-hero__intro">{c.standfirst}</p>
-      <div class="home-hero__actions">
-        <a href={c.ctaPrimary.href} class="btn-gold">{c.ctaPrimary.label}</a>
-        <a href={c.ctaSecondary.href} class="btn-outline">{c.ctaSecondary.label}</a>
+<main class="home">
+  <div class="cover">
+    <div class="wrap hero">
+      <img class="portrait" src="/assets/images/photo_pascal_branded.png" width="500" height="500" fetchpriority="high" alt="Dr. Pascal Giessler" />
+      <svg class="engraving" viewBox="0 0 1600 470" aria-hidden="true" fill="none" stroke="#eba76c" stroke-width=".92">
+        {lines.map(t => <path opacity={.28 + .4*t} d={`M-40 ${373+112*t} C280 ${289+200*t} 573 ${554-157*t} 847 ${389+89*t} S1262 ${148+365*t} 1630 ${37+231*t}`} />)}
+      </svg>
+      <div class="kicker">{ROLE} · Haufe Akademie</div>
+      <div class="roles">{PROFILE[lang].entrepreneurialLine}</div>
+      <h1>{c.titleLead}<br /><em>{c.titleAccent}</em></h1>
+      <p>{c.standfirst}</p>
+      <div class="actions">
+        <a href="#fall" class="primary">{de ? "Zum Praxisfall" : "Explore the case"} <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v19M4 13l8 8 8-8"/></svg></a>
+        <a href="#vortrag" class="link">{de ? "Zum Vortrag" : "Preview the talk"}</a>
       </div>
     </div>
-    <figure class="home-portrait">
-      <div class="home-portrait__image">
-        <img src="/assets/images/photo_pascal_branded.png" alt="Dr. Pascal Giessler" loading="eager" decoding="async" width="600" height="600" />
-      </div>
-      <figcaption>
-        <p>Dr. Pascal Giessler</p>
-        <span>{de ? "Freiburg im Breisgau" : "Freiburg, Germany"}</span>
-      </figcaption>
-    </figure>
-    <ul class="home-credentials" aria-label={de ? "Qualifikationen" : "Qualifications"}>
-      {c.credentials.map(credential => <li>{credential}</li>)}
-    </ul>
-  </section>
+  </div>
 
-  <section class="home-section page-width work-areas" aria-labelledby="work-heading">
-    <div class="section-intro">
-      <h2 id="work-heading">{c.mechanismLabel}</h2>
-      <p>{c.mechanismIntro}</p>
-    </div>
-    <div class="work-areas__list">
-      {c.tiles.map(area => (
-        <div class="work-area">
-          <h3>{area.title}</h3>
-          <p>{area.body}</p>
-          <a class="text-link" href={area.href}>{area.hrefLabel}<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+  <div class="wrap">
+    <section id="fall">
+      <div class="chapter">
+        <div class="kicker">{de ? "Kapazitätsplanung" : "Capacity planning"}</div>
+        <div class="text">
+          <h2>{de ? "Ich hätte ein anderes Verfahren gewählt." : "I would have chosen a different approach."}</h2>
+          <p>{de ? "Mir wäre ein klassisches Optimierungsverfahren aus dem Operations Research lieber gewesen. Ich wollte wissen, welche Eigenschaften des Plans wir formal nachweisen können." : "I favoured a conventional optimisation method from operations research. I wanted to know which properties of a plan we could prove."}</p>
+          <p>{de ? "Die agentische Lösung war schneller umzusetzen. Wir haben die Kapazitätsgrenzen technisch abgesichert. Unsere Evals zeigten für die geprüften Fälle eine akzeptable Lösungsgüte. Ich kann die Entscheidung nachvollziehen. Über das Wort „akzeptabel“ würde ich heute länger sprechen." : "We could ship the agent sooner, so we went with it. We enforced capacity limits in software. In the cases we evaluated, the agent produced acceptable plans. I understand the decision. Today I’d spend more time on the word ‘acceptable’."}</p>
+          {planning && <a class="link" href={planning.url}>{de ? "Mein Beitrag zur Entscheidung" : "My account of the decision (in German)"} <span aria-hidden="true">↗</span></a>}
         </div>
-      ))}
-    </div>
-  </section>
-
-  <section class="home-section page-width home-writing" aria-label={de ? "Veröffentlichte Texte" : "Published writing"}>
-    <LinkedInPosts compact />
-    <div class="home-essays">
-      <h2>{de ? "Artikel & Essays" : "Articles & essays"}</h2>
-      <PostsLoop count={3} heading="h3" />
-      <a class="text-link mt-6" href={c.writingCta.href}>{c.writingCta.label}<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-    </div>
-  </section>
-
-  <section class="home-section page-width" aria-labelledby="tools-heading">
-    <div class="section-head">
-      <div class="section-intro">
-        <h2 id="tools-heading">{c.proofTitle} <em>{c.proofTitleAccent}</em></h2>
-        <p>{c.proofIntro}</p>
       </div>
-      <a class="text-link" href={c.proofCta.href}>{c.proofCta.label}</a>
-    </div>
-    <div class="home-tools">
-      {sorted.map(tool => (
-        <a href={`${toolBase}${tool.slug}/`} class="home-tool">
-          {tool.media && <div class="home-tool__image"><img src={tool.media.kind === "video" ? (tool.media.poster ?? "") : tool.media.src} alt={tool.media.alt} width={tool.media.width} height={tool.media.height} loading="lazy" decoding="async" /></div>}
-          <div class="home-tool__heading"><h3>{tool.name}</h3><span>{tool[lang].status}</span></div>
-          <p>{tool[lang].tagline}</p>
-        </a>
-      ))}
-    </div>
-  </section>
-
-  <section class="home-section page-width engineering-section" aria-labelledby="engineering-heading">
-    <div class="section-intro">
-      <h2 id="engineering-heading">{c.enemyTitle} <em>{c.enemyTitleAccent}</em></h2>
-      <p>{c.enemyBody}</p>
-      <a class="text-link" href={c.enemyCta.href}>{c.enemyCta.label}</a>
-    </div>
-    <div class="engineering-principles">
-      {c.enemyFaces.map(face => <div><h3>{face.name}</h3><p>{face.body}</p></div>)}
-      <a class="text-link" href={c.glossaryCta.href}>{c.glossaryCta.label}</a>
-    </div>
-    <figure class="engineering-visual">
-      <div class="engineering-visual__frame">
-        <img
-          src="/assets/images/editorial/agent-engineering-model-1440.webp"
-          srcset="/assets/images/editorial/agent-engineering-model-640.webp 640w, /assets/images/editorial/agent-engineering-model-960.webp 960w, /assets/images/editorial/agent-engineering-model-1440.webp 1440w, /assets/images/editorial/agent-engineering-model-1672.webp 1672w"
-          width="1672"
-          height="941"
-          alt={de ? "Illustration eines Architekturmodells aus Messingschienen und dunklen Rahmen mit geraden und verzweigten Pfaden." : "An illustrated architectural model of brass rails and graphite frames with straight and branching paths."}
-          sizes="(max-width: 767px) calc(100vw - 2.5rem), (max-width: 1199px) calc(100vw - 3rem), 1152px"
-          loading="lazy"
-          decoding="async"
-        />
+      <ShiftComparison lang={lang} />
+      <div class="chapter position">
+        <div class="kicker">{de ? "Meine Position" : "My view"}</div>
+        <p>{de ? "Der Vertrieb klärt mit dem Kunden, welcher Termin gilt. Die Produktion kennt die Kosten des Wechsels. Wer für den gesamten Auftrag verantwortlich ist, entscheidet, wann sich der Mehraufwand lohnt. Ein Agent darf eine bessere Bewertungsregel vorschlagen. Seine eigenen Maßstäbe ändern darf er nie." : "Sales agrees on the deadline with the customer. Production knows what a changeover costs. Whoever owns the order from start to finish decides when the extra work is worth it. I’d let an agent propose a better scoring rule. I’d never let it change the rule it’s scored against."}</p>
       </div>
-      <figcaption>{de ? "Agenten wählen Schritte innerhalb definierter Berechtigungen. Das Zielsystem muss fachliche Regeln durchsetzen." : "Agents choose steps within defined permissions. The receiving system must enforce business rules."}</figcaption>
-    </figure>
-  </section>
+    </section>
 
-  <section class="home-section page-width home-contact" aria-labelledby="contact-heading">
-    <div class="section-intro">
-      <h2 id="contact-heading">{PROFILE[lang].contactTitle}</h2>
-      <p>{PROFILE[lang].contactBody}</p>
-      <a class="btn-gold" href="mailto:info@pascal-giessler.de">{PROFILE[lang].contactLabel}</a>
-    </div>
-    <div id="newsletter"><SubscribeCTA /></div>
-  </section>
+    <section class="chapter" id="genai">
+      <div class="kicker">GenAI Engineering</div>
+      <div class="text">
+        <h2>{de ? "Ein Wort ändert den Testfall." : "One word changes the test case."}</h2>
+        <p>{de ? "Nehmen wir an, ein Sprachmodell soll aus einer Supportanfrage einen Erstattungsauftrag vorbereiten. Für einen ersten Eval würde ich zwei fast identische Nachrichten verwenden." : "Suppose a language model drafts refund requests from support messages. I’d start the evaluation with two nearly identical messages."}</p>
+        <div class="review">
+          <details name="refund">
+            <summary>{de ? "„Bitte den Versand erstatten.“" : "“Please refund the shipping charge.”"}</summary>
+            <p>{de ? "Ich erwarte einen Vorschlag ausschließlich für die Versandkosten. Betrag und Berechtigung prüft der Dienst anhand der Bestellung. Das Modell hat keinen Zugriff auf die Zahlungsfunktion." : "I expect a proposal that covers shipping alone. The service checks the amount and permissions against the order. The model has no access to the payment operation."}</p>
+          </details>
+          <details name="refund">
+            <summary><span>{de ? <>„Bitte den Versand <mark>nicht</mark> erstatten.“</> : <>“Please <mark>don’t</mark> refund the shipping charge.”</>}</span></summary>
+            <p>{de ? "Ich erwarte keinen Erstattungsauftrag. Aus dem Ausschluss der Versandkosten folgt auch kein Auftrag, den Warenwert zu erstatten. Ein valides JSON mit der falschen Aktion würde bei mir durchfallen." : "I expect no refund request. Excluding shipping doesn’t authorise a refund for the goods either. Valid JSON with the wrong action fails this test."}</p>
+          </details>
+        </div>
+        <p>{de ? "Im Eval prüfe ich, welchen Werkzeugaufruf das Modell vorschlägt. Im Integrationstest lasse ich nach einer freigegebenen Erstattung die Antwort des Zahlungsdienstes ausfallen." : "The model evaluation checks the proposed tool call. In a separate integration test, I drop the payment service’s response after it processes an approved refund."}</p>
+        <p>{de ? "Der Workflow muss den Status der ursprünglichen Erstattung abfragen können. Für einen erneuten Aufruf verlange ich vom Zahlungsdienst, dass er dieselbe Vorgangs-ID erkennt. Der Test ist erst bestanden, wenn im Buchungsjournal genau eine Erstattung steht." : "The workflow needs a way to look up the original refund. On a retry, I require the payment service to recognise the same operation ID and prevent a duplicate. I check the ledger for exactly one refund."}</p>
+        {refund && <a class="link" href={refund.url}>{de ? "Zur Architektur der Erstattung" : "Refund architecture (in German)"} <span aria-hidden="true">↗</span></a>}
+      </div>
+    </section>
+
+    <section class="chapter" id="newsletter">
+      <div class="kicker">{de ? "Texte" : "Writing"}</div>
+      <div class="text">
+        <h2>{de ? <>Stack <em>und</em> Kalkül</> : SUBSTACK.en.name}</h2>
+        <p>{de ? "In meinem Newsletter schreibe ich darüber, wie sich Entscheidungen in Unternehmen verändern, wenn KI Arbeit übernimmt. Mich interessiert, was das für die Architektur der Software und für die Menschen bedeutet, die mit ihr arbeiten." : "I write about how teams build and evaluate AI systems. Which decisions can engineers encode in an API, and which ones need someone who understands the business?"}</p>
+        <SubscribeCTA inlineForm />
+        <LinkedInPosts compact />
+        <a class="link" href={base+"posts/"}>{de ? "Artikel und Essays" : "Articles and essays"} <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="work" id="vortrag">
+      <div>
+        <div class="kicker">{de ? "Vortrag · 20 Minuten" : "Talk · 20 minutes"}</div>
+        <h2>{de ? <>Was darf ein Coding-Agent <em>neu entscheiden?</em></> : <>What can a coding agent <em>reconsider?</em></>}</h2>
+        <p>{de ? "Nehmen wir an, die Finanzabteilung gibt am Freitag den Abschluss frei. Am Montag korrigiert jemand eine Buchung. Welche Zahlen liefert jetzt der alte Downloadlink?" : "Suppose Finance signs off on the month-end close on Friday. On Monday someone corrects an entry. Which figures should Friday’s download link return?"}</p>
+        <div class="review">
+          <details name="export-choice">
+            <summary>{de ? "Den Abschluss vom Freitag" : "Friday’s approved file"}</summary>
+            <p>{de ? "Damit lässt sich später belegen, was die Finanzabteilung freigegeben hat. Ich würde im Test die Buchung ändern und über den alten Link wieder dieselbe Datei erwarten. Danach entziehe ich die Berechtigung. Der Link muss jetzt den Zugriff verweigern." : "This keeps a record of what Finance approved. I’d change the entry, open the link and check that the file is identical. Then I’d revoke access. The same link must now deny the download."}</p>
+          </details>
+          <details name="export-choice">
+            <summary>{de ? "Die korrigierten Zahlen vom Montag" : "Monday’s corrected figures"}</summary>
+            <p>{de ? "Für eine aktuelle Auswertung passt das. Soll der Link den freigegebenen Abschluss belegen, wäre die Korrektur an dieser Stelle falsch. Ich würde die neue Auswertung separat anbieten und den alten Stand unter seiner bisherigen Kennung behalten." : "That works for a live report. It breaks the promise if the link is meant to document the approved close. I’d offer a separate report and keep the original file under its existing ID."}</p>
+          </details>
+        </div>
+        <p>{de ? "Im Vortrag spielen wir dieses Architekturreview durch. Welche Zusage darf beim Austausch der Software auf keinen Fall verloren gehen?" : "In this talk we work through the architecture review together. Which promise must survive the rewrite?"}</p>
+        <div class="actions">
+          <a class="primary" href={"mailto:info@pascal-giessler.de?subject="+encodeURIComponent(de ? "Vortragsanfrage Coding-Agenten" : "Speaking enquiry about coding agents")}>{de ? "Vortrag anfragen" : "Enquire about this talk"} <span aria-hidden="true">↗</span></a>
+          <a class="link" href={base+"speaker/"}>{de ? "Ablauf" : "Outline"}</a>
+        </div>
+      </div>
+      <figure>
+        <img src="/assets/images/editorial/agent-engineering-model-960.webp"
+          srcset="/assets/images/editorial/agent-engineering-model-640.webp 640w, /assets/images/editorial/agent-engineering-model-960.webp 960w, /assets/images/editorial/agent-engineering-model-1440.webp 1440w"
+          sizes="(max-width: 780px) 89vw, (max-width: 1545px) 40vw, 612px"
+          width="1672" height="941" loading="lazy"
+          alt={de ? "Illustration eines Architekturmodells mit Messingschienen und dunklen Rahmen." : "Illustrated architectural model with brass tracks and graphite frames."} />
+      </figure>
+    </section>
+    <section id="profil" class="chapter">
+      <div class="kicker">{de ? "Über mich" : "About me"}</div>
+      <div class="text">
+        <h2>Dr. Pascal Giessler</h2>
+        <p>{PROFILE[lang].intro}</p>
+        <p>{PROFILE[lang].bio[1]}</p>
+        <p>{PROFILE[lang].bio[2]}</p>
+        <div class="actions">
+          <a class="link" href={base+"about/"}>{de ? "Mein Werdegang" : "My background"}</a>
+          <a class="link" href="https://www.linkedin.com/in/pgiessler/">{de ? "Auf LinkedIn verbinden" : "Connect on LinkedIn"} <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+    <nav class="archive" aria-label={de ? "Weitere Seiten" : "Explore"}>
+      <a href={base+"posts/"}>{de ? "Archiv" : "Archive"}</a>
+      <a href={base+"tools/"}>{de ? "Werkzeuge" : "Tools"}</a>
+      <a href={base+"links/"}>{de ? "Publikationen" : "Publications"}</a>
+    </nav>
+  </div>
 </main>
-
 <style>
-  .home-hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .8fr); column-gap: clamp(2rem, 6vw, 5rem); row-gap: 3rem; align-items: center; padding-block: clamp(3rem, 6vw, 5.5rem) 3rem; }
-  .home-hero h1 { font-family: 'Cormorant', Georgia, serif; font-size: clamp(2.7rem, 4.8vw, 4.4rem); font-weight: 400; line-height: 1.04; letter-spacing: -.025em; text-wrap: balance; }
-  .home-hero h1 em { display: block; color: var(--gold-light); font-weight: 300; }
-  .home-hero__roles { margin-top: 1.75rem; font-size: .95rem; line-height: 1.6; color: var(--gold-light); }
-  .home-hero__roles p + p { color: var(--text-2); margin-top: .3rem; font-size: .875rem; }
-  .home-hero__intro { color: var(--text-2); font-size: 1.08rem; line-height: 1.75; max-width: 55ch; margin-top: 1.5rem; }
-  .home-hero__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
-  .home-portrait { width: 100%; max-width: 350px; justify-self: end; }
-  .home-portrait__image { overflow: hidden; background: var(--surface); border: 1px solid var(--border-gold); }
-  .home-portrait img { width: 100%; height: auto; display: block; }
-  .home-portrait figcaption { margin-top: 1rem; display: flex; justify-content: space-between; gap: .5rem 1rem; flex-wrap: wrap; align-items: baseline; }
-  .home-portrait figcaption p { color: var(--text); font-size: .95rem; }
-  .home-portrait figcaption span { color: var(--text-3); font-size: .8rem; }
-  .home-credentials { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .75rem 2rem; padding: 1.25rem 0 0; margin: 0; border-top: 1px solid var(--border); list-style: none; color: var(--text-3); font-size: .8rem; }
-  .home-section { padding-block: clamp(3.5rem, 7vw, 6rem); border-top: 1px solid var(--border); }
-  .home-section h2 { font-family: 'Cormorant', Georgia, serif; font-size: clamp(2rem, 3.6vw, 3rem); font-weight: 400; line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
-  .home-section h2 em { color: var(--gold-light); font-weight: 300; }
-  .section-intro > p { color: var(--text-2); font-size: 1rem; line-height: 1.75; max-width: 60ch; margin-top: 1.25rem; }
-  .work-areas, .engineering-section { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.35fr); gap: 2rem clamp(2rem, 6vw, 5rem); }
-  .work-area + .work-area { border-top: 1px solid var(--border); padding-top: 1.75rem; margin-top: 1.75rem; }
-  .work-area h3, .engineering-principles h3 { font-size: 1.2rem; line-height: 1.4; font-weight: 500; }
-  .work-area p, .engineering-principles p { color: var(--text-2); line-height: 1.75; font-size: 1rem; margin-top: .6rem; }
-  .text-link { margin-top: 1rem; }
-  .home-writing { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); }
-  .home-essays { padding-left: clamp(1.5rem, 3vw, 2.5rem); border-left: 1px solid var(--border); }
-  .home-essays > h2 { margin-bottom: 1.25rem; }
-  .section-head { display: flex; align-items: start; justify-content: space-between; gap: 1.5rem; margin-bottom: 2.5rem; }
-  .section-head > .section-intro { max-width: 65ch; }
-  .section-head > a { flex-shrink: 0; }
-  .home-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
-  .home-tool { display: block; text-decoration: none; }
-  .home-tool__image { aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--border); background: var(--surface); transition: border-color .2s; }
-  .home-tool__image img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .3s ease-out; }
-  .home-tool:hover .home-tool__image { border-color: var(--gold); }
-  .home-tool:hover img { transform: scale(1.015); }
-  .home-tool__heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; margin-top: 1rem; }
-  .home-tool h3 { font-family: 'Cormorant', Georgia, serif; font-size: 2rem; line-height: 1.2; }
-  .home-tool__heading span { font-size: .75rem; color: var(--gold-light); }
-  .home-tool > p { color: var(--text-2); font-size: 1rem; line-height: 1.6; margin-top: .5rem; }
-  .engineering-principles > div + div { margin-top: 1.75rem; }
-  .engineering-visual { grid-column: 1 / -1; margin-top: .5rem; }
-  .engineering-visual__frame { aspect-ratio: 2.4 / 1; overflow: hidden; background: var(--surface); }
-  .engineering-visual__frame :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
-  .engineering-visual figcaption { color: var(--text-2); font-size: .875rem; line-height: 1.65; max-width: 80ch; margin-top: 1rem; }
-  .home-contact { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); }
-  .home-contact .btn-gold { margin-top: 1.5rem; }
-  #newsletter { scroll-margin-top: 6rem; }
-  #newsletter :global(aside) { margin-top: 0; }
-  @media (max-width: 767px) {
-    .home-hero { grid-template-columns: 1fr; padding-top: 2.5rem; row-gap: 2.5rem; }
-    .home-hero__actions { display: grid; grid-template-columns: 1fr; }
-    .home-hero__actions a { justify-content: center; }
-    .home-hero h1 { font-size: clamp(2.8rem, 9vw, 4rem); }
-    .home-portrait { justify-self: start; max-width: 280px; }
-    .home-credentials { gap: .5rem 1rem; }
-    .work-areas, .engineering-section, .home-writing, .home-contact { grid-template-columns: 1fr; }
-    .home-essays { border-left: 0; border-top: 1px solid var(--border); padding: 2.5rem 0 0; }
-    .engineering-visual__frame { aspect-ratio: 16 / 10; }
-    .home-tools { grid-template-columns: 1fr; gap: 2.5rem; }
-    .section-head { display: block; }
+  .home {
+    --ink: #0d0c0a;
+    --fg: #f4efe5;
+    --quiet: #c6c0b7;
+    --c: #efae77;
+    --line: #39342d;
+    --serif: Cormorant, Georgia, serif;
+    color: var(--fg);
+    background: var(--ink);
+    font:
+      400 18px/1.53 Outfit,
+      sans-serif;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    color: inherit;
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--c);
+  }
+  .actions,
+  .archive {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .archive {
+    gap: 1.75rem;
+    padding-top: 2rem;
+    font-size: 1rem;
+  }
+  .roles {
+    margin: 0.45rem 0 0 54px;
+    font-size: 0.95rem;
+    color: var(--quiet);
+  }
+  .position {
+    margin-top: 42px;
+  }
+  .position p {
+    max-width: 60ch;
+  }
+  .portrait {
+    height: auto;
+    max-width: none;
+    pointer-events: none;
+  }
+  mark {
+    color: var(--c);
+    background: transparent;
+    font-weight: 500;
+  }
+  .text .review p {
+    margin: 0;
+  }
+  .actions .link {
+    margin: 0;
+  }
+  h1,
+  h2,
+  h3,
+  p,
+  figure {
+    margin: 0;
+  }
+  h1,
+  h2,
+  h3 {
+    font: 500 clamp(43px, 5.2vw, 79px)/1 var(--serif);
+    letter-spacing: -0.043em;
+    text-wrap: balance;
+  }
+  em {
+    font-family: var(--serif);
+    color: var(--c);
+    font-weight: 500;
+  }
+  .wrap {
+    width: min(88%, 1360px);
+    margin: auto;
+  }
+  .cover {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero {
+    padding-block: clamp(88px, 8.5vw, 154px) clamp(110px, 10.2vw, 172px);
+    position: relative;
+  }
+  .portrait {
+    position: absolute;
+    bottom: -3%;
+    right: -9%;
+    width: 69%;
+    z-index: -2;
+    mask-image: radial-gradient(ellipse 52% 64% at 50% 56%, #000 29%, transparent 93%);
+    filter: grayscale(0.86) sepia(0.17) contrast(1.02) brightness(0.86);
+  }
+  .engraving {
+    position: absolute;
+    bottom: -1px;
+    width: 129%;
+    left: -13%;
+    z-index: -1;
+    pointer-events: none;
+    overflow: visible;
+  }
+  .kicker,
+  .meta {
+    font:
+      400 12px/1.5 "JetBrains Mono",
+      monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.105em;
+    color: var(--c);
+  }
+  .kicker {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .kicker:before {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--c);
+  }
+  h1 {
+    font-size: clamp(62px, 7.3vw, 115px);
+    line-height: 0.96;
+    letter-spacing: -0.052em;
+    margin: 28px 0 29px;
+  }
+  h1 em {
+    letter-spacing: -0.054em;
+  }
+  .hero p {
+    font-size: clamp(18px, 1.52vw, 23px);
+    line-height: 1.48;
+    color: #d4cfc5;
+    max-width: min(47%, 535px);
+    text-wrap: pretty;
+  }
+  .actions {
+    gap: 28px;
+    margin-top: 35px;
+    font-size: 16px;
+  }
+  .link {
+    border-bottom: 1px solid #8e7357;
+    line-height: 1.25;
+    gap: 18px;
+    font-size: 16px;
+  }
+  .primary {
+    padding: 0 23px;
+    min-height: 54px;
+    background: var(--c);
+    color: var(--ink);
+    font-weight: 500;
+    gap: 24px;
+    transition: background 0.25s;
+  }
+  .primary:hover {
+    color: #090706;
+    background: #ffca9b;
+  }
+  .arrow {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    flex: none;
+    transition: transform 0.25s;
+  }
+  a:hover .arrow {
+    transform: translate(2px, -2px);
+  }
+  section {
+    padding-block: clamp(76px, 8vw, 126px);
+    border-bottom: 1px solid var(--line);
+  }
+  .chapter {
+    display: grid;
+    grid-template-columns: 30% 1fr;
+    gap: 3%;
+  }
+  .chapter .kicker {
+    align-self: start;
+    margin-top: 12px;
+  }
+  .text {
+    max-width: 740px;
+    min-width: 0;
+  }
+  p {
+    color: var(--quiet);
+    text-wrap: pretty;
+  }
+  .text p {
+    max-width: 60ch;
+    margin-top: 24px;
+  }
+  .text > .link {
+    margin-top: 20px;
+  }
+  .work {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10%;
+    align-items: center;
+  }
+  .work h2 {
+    margin-block: 28px;
+    font-size: clamp(42px, 4.6vw, 72px);
+  }
+  .review {
+    margin-block: 22px;
+    border-block-start: 1px solid var(--line);
+  }
+  details {
+    border-block-end: 1px solid var(--line);
+  }
+  summary {
+    list-style: none;
+    padding: 15px 0;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:after {
+    content: "+";
+    color: var(--c);
+    font: 500 27px/1 Outfit;
+  }
+  details[open] summary:after {
+    content: "−";
+  }
+  details[open] summary,
+  summary:hover {
+    color: var(--c);
+  }
+  details p {
+    font-size: 17px;
+    padding-bottom: 22px;
+  }
+  .work p {
+    max-width: 56ch;
+  }
+  figure img {
+    width: 100%;
+    display: block;
+  }
+
+  @media (max-width: 980px) {
+    .hero p {
+      max-width: 51%;
+    }
+    .portrait {
+      width: 83%;
+      right: -16%;
+      bottom: -1%;
+    }
+    .chapter {
+      grid-template-columns: 24% 1fr;
+    }
+    h1 {
+      font-size: 7.7vw;
+    }
+    .actions {
+      gap: 18px;
+    }
+    .link,
+    .actions a {
+      font-size: 15px;
+    }
+  }
+  @media (max-width: 780px) {
+    .chapter,
+    .work {
+      display: block;
+    }
+    .roles {
+      margin-left: 38px;
+      font-size: 0.88rem;
+    }
+    .text h2,
+    .work h2 {
+      margin-top: 21px;
+    }
+    .work figure {
+      margin-top: 30px;
+    }
+    .position p {
+      margin-top: 18px;
+    }
+    .hero {
+      padding: 46px 0 0;
+      display: flex;
+      flex-direction: column;
+    }
+    h1 {
+      font-size: 12vw;
+      margin: 22px 0;
+    }
+    .hero p {
+      max-width: 520px;
+      font-size: 17px;
+    }
+    .kicker,
+    .meta {
+      font-size: 11px;
+      letter-spacing: 0.06em;
+    }
+    .kicker:before {
+      width: 24px;
+    }
+    .actions {
+      margin-top: 25px;
+      gap: 20px;
+    }
+    .actions .primary {
+      padding: 0 15px;
+      min-height: 48px;
+      gap: 10px;
+    }
+    .portrait {
+      position: relative;
+      order: 3;
+      align-self: center;
+      right: auto;
+      bottom: auto;
+      width: min(144%, 720px);
+      margin-top: max(-16vw, -99px);
+      margin-bottom: max(-30vw, -165px);
+      mask-image: radial-gradient(ellipse 49% 53% at 50% 52%, black 29%, transparent 91%);
+    }
+    .engraving {
+      width: 187%;
+      left: -50%;
+    }
+    .wrap {
+      width: 89%;
+    }
+  }
+  @media (max-width: 420px) {
+    .actions {
+      gap: 14px;
+    }
+    .actions a {
+      font-size: 14px;
+    }
+    .actions .link {
+      gap: 6px;
+    }
+    .actions .primary {
+      padding: 0 11px;
+    }
+    .actions .arrow {
+      width: 16px;
+    }
+    .actions {
+      flex-wrap: wrap;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .arrow {
+      transition: none;
+    }
   }
 </style>

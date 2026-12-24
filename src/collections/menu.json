@@ -5,6 +5,10 @@
 			"url": "/about/"
 		},
 		{
+			"key": "speaker",
+			"url": "/speaker/"
+		},
+		{
 			"key": "cognitiveDebt",
 			"url": "/cognitive-debt/"
 		},
@@ -33,6 +37,10 @@
 		{
 			"key": "about",
 			"url": "/de/about/"
+		},
+		{
+			"key": "speaker",
+			"url": "/de/speaker/"
 		},
 		{
 			"key": "cognitiveDebt",

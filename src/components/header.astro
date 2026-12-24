@@ -5,8 +5,10 @@ import LanguageSwitcher from "./language-switcher.astro";
 import { getLangFromUrl, useTranslations, type UIKey } from "../i18n/ui";
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
-const primary = new Set(["about", "writing", "tools", "publications"]);
+const primary = new Set(["about", "speaker", "writing", "tools", "publications"]);
 const path = Astro.url.pathname;
+const isHome = path === "/" || path === "/de/";
+const de = lang === "de";
 function current(menu: { key: string; url: string }): "page" | "location" | undefined {
   if (path === menu.url) return "page";
   if (path.startsWith(menu.url) || (menu.key === "writing" && path.startsWith(lang === "de" ? "/de/post/" : "/post/"))) return "location";
@@ -25,7 +27,15 @@ function current(menu: { key: string; url: string }): "page" | "location" | unde
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path class="menu-open-icon" d="M4 8h16M4 16h16"/><path class="menu-close-icon" d="m6 6 12 12M6 18 18 6"/></svg>
       </button>
       <nav id="menu" aria-label={lang === "de" ? "Hauptnavigation" : "Main navigation"}>
-        {menus[lang].map(menu => <a href={menu.url} class:list={["site-nav-link", {"site-nav-link--secondary": !primary.has(menu.key)}]} aria-current={current(menu)}>{t(`nav.${menu.key}` as UIKey)}</a>)}
+        {isHome && <>
+          <a class="site-nav-link" href="#fall">{de ? "Praxis" : "Case study"}</a>
+          <a class="site-nav-link" href="#genai">GenAI</a>
+          <a class="site-nav-link" href="#newsletter">{de ? "Texte" : "Writing"}</a>
+          <a class="site-nav-link" href="#vortrag">{de ? "Vorträge" : "Speaking"}</a>
+          <a class="site-nav-link" href={de ? "/de/about/" : "/about/"}>{de ? "Über mich" : "About"}</a>
+          <a class="site-nav-link site-contact" href="mailto:info@pascal-giessler.de">{de ? "Kontakt" : "Contact"} <span aria-hidden="true">↗</span></a>
+        </>}
+        {menus[lang].filter(menu => !isHome || !["about", "speaker", "writing"].includes(menu.key)).map(menu => <a href={menu.url} class:list={["site-nav-link", {"site-nav-link--secondary": isHome || !primary.has(menu.key)}]} aria-current={current(menu)}>{t(`nav.${menu.key}` as UIKey)}</a>)}
       </nav>
     </div>
   </div>
@@ -37,6 +47,7 @@ function current(menu: { key: string; url: string }): "page" | "location" | unde
   .site-header__controls { display: flex; align-items: center; gap: 1.5rem; }
   #menu { display: flex; align-items: center; gap: 1.6rem; }
   .site-nav-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-2); font-size: .9rem; text-decoration: none; text-underline-offset: .5em; text-decoration-thickness: 1px; transition: color .2s; }
+  .site-contact { gap: .55rem; border-bottom: 1px solid var(--gold); }
   .site-nav-link:hover { color: var(--text); text-decoration: underline; }
   .site-nav-link[aria-current] { color: var(--gold-light); text-decoration: underline; }
   .site-nav-link--secondary { display: none; }

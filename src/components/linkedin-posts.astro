@@ -6,10 +6,12 @@ interface Props { compact?: boolean; }
 const { compact = false } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const de = lang === "de";
-const posts = linkedinPosts.filter((post) => postDate(post.published) <= new Date());
+const published = linkedinPosts.filter((post) => postDate(post.published) <= new Date());
+const posts = compact ? published.slice(0, 3) : published;
 ---
 
 <section class:list={["linkedin-posts", {"linkedin-posts--compact": compact}]} aria-labelledby="linkedin-heading">
+  {compact ? <h3 id="linkedin-heading">{de ? "Ausgewählte Beiträge auf LinkedIn" : "Selected LinkedIn posts in German"}</h3> :
   <div class="mb-7">
     <h2 id="linkedin-heading" style="font-family: 'Cormorant', Georgia, serif; font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 300; line-height: 1.12; color: var(--text);">
       {de ? "Auf LinkedIn" : "On LinkedIn"}
@@ -17,24 +19,34 @@ const posts = linkedinPosts.filter((post) => postDate(post.published) <= new Dat
     <p class="mt-3 text-sm leading-relaxed" style="color: var(--text-2); max-width: 62ch;">
       {de ? "Beiträge zu AI-Transformation, agentischen Systemen und technischen Führungsentscheidungen. Die Diskussion findet beim Originalbeitrag statt." : "Posts on AI transformation, agentic systems and engineering leadership. The original posts and discussions are in German."}
     </p>
-  </div>
+  </div>}
   <ul class="list-none p-0 m-0">
     {posts.map((post) => (
       <li style="border-top: 1px solid var(--border);">
         <a class="linkedin-post" href={post.url}>
           <time datetime={post.published}>{formatPostDate(post.published, lang)}</time>
-          <div>
+          {compact ? <>
+            <span class="headline">{post[lang].title}</span>
+            <span aria-hidden="true">↗</span>
+          </> : <div>
             <h3>{post[lang].title}</h3>
             <p>{post[lang].summary}</p>
             <span class="linkedin-post__cta">{de ? "Beitrag auf LinkedIn lesen" : "Read on LinkedIn · German"}<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
-          </div>
+          </div>}
         </a>
       </li>
     ))}
   </ul>
+  {posts.length < published.length && (
+    <a class="text-link mt-6" href={de ? "/de/posts/#linkedin-heading" : "/posts/#linkedin-heading"}>
+      {de ? "Alle ausgewählten LinkedIn-Beiträge" : "All selected LinkedIn posts"}
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+    </a>
+  )}
 </section>
 
 <style>
+  #linkedin-heading { scroll-margin-top: 6rem; }
   .linkedin-post { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 1.5rem; padding: 1.6rem 0; text-decoration: none; }
   .linkedin-post time { font-size: .8rem; color: var(--text-3); font-variant-numeric: tabular-nums; padding-top: .2rem; }
   .linkedin-post h3 { font-size: 1.05rem; font-weight: 500; color: var(--text); line-height: 1.45; }
@@ -43,6 +55,14 @@ const posts = linkedinPosts.filter((post) => postDate(post.published) <= new Dat
   .linkedin-post:hover .linkedin-post__cta { text-decoration-color: currentColor; }
   .linkedin-post:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 5px; border-radius: 2px; }
   .linkedin-post__cta svg { width: 16px; height: 16px; }
-  .linkedin-posts--compact .linkedin-post { grid-template-columns: 1fr; gap: .5rem; }
+  .linkedin-posts--compact { margin-top: 3rem; }
+  .linkedin-posts--compact h3 { font: 400 .75rem/1.5 "JetBrains Mono", monospace; letter-spacing: .07em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 1.25rem; }
+  .linkedin-posts--compact .linkedin-post { grid-template-columns: 7rem 1fr auto; align-items: center; gap: .75rem; }
+  .headline { font: 500 clamp(1.65rem, 2.4vw, 2.3rem)/1.08 Cormorant, Georgia, serif; letter-spacing: -.025em; }
+  .linkedin-post:hover .headline { color: var(--gold-light); }
+  @media(max-width: 700px) {
+    .linkedin-posts--compact .linkedin-post { grid-template-columns: 1fr auto; }
+    .linkedin-posts--compact time { grid-column: 1/-1; }
+  }
   @media (max-width: 640px) { .linkedin-post { grid-template-columns: 1fr; gap: .5rem; } }
 </style>

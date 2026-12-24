@@ -18,6 +18,9 @@ function initNavigation() {
     else if (restoreFocus) toggle.focus();
   }
   toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
+  menu.addEventListener("click", event => {
+    if (event.target.closest("a") && menu.classList.contains("is-open")) setOpen(false, false);
+  });
   backdrop.addEventListener("click", () => setOpen(false));
   desktop.addEventListener("change", event => { if (event.matches) setOpen(false, false); });
   document.addEventListener("keydown", event => {

@@ -57,7 +57,7 @@ export const pillar: Record<"en" | "de", PillarContent> = {
         state: "The organisation uses AI output without being able to explain it. “The model says X” is the end of the argument, not the beginning.",
         symptom: "No single decision can be reconstructed. Trust has replaced verification.",
         interest:
-          "Full liability with no traceability. In an audit or an incident the organisation stands there without a justification. For high-risk systems that stops being a comfort problem in August 2026: the EU AI Act requires automatic logging over the system's lifetime.",
+          "Full liability with no traceability. In an audit or an incident the organisation stands there without a justification. Article 12 of the EU AI Act requires high-risk AI systems to be capable of automatically recording relevant events throughout the system's lifetime. Under Article 113(c), this generally applies from 2 December 2027 to systems under Article 6(2) and Annex III, and from 2 August 2028 to systems under Article 6(1) and Annex I.",
         next: "Name the debt. Make the gap visible, inventory the AI decision paths.",
       },
       {
@@ -135,7 +135,7 @@ export const pillar: Record<"en" | "de", PillarContent> = {
         state: "Die Organisation nutzt KI-Ausgaben, ohne sie erklären zu können. „Das Modell sagt X“ ist das Ende der Argumentation, nicht der Anfang.",
         symptom: "Niemand kann eine einzelne Entscheidung rekonstruieren. Vertrauen ersetzt Prüfung.",
         interest:
-          "Volle Haftung bei fehlender Nachvollziehbarkeit. Bei einem Audit oder Schadensfall steht die Organisation ohne Begründung da. Für Hochrisiko-Systeme ist das ab August 2026 kein Komfort-, sondern ein Rechtsproblem: Die EU-KI-Verordnung verlangt eine automatische Protokollierung über die Lebensdauer des Systems.",
+          "Volle Haftung bei fehlender Nachvollziehbarkeit. Bei einem Audit oder Schadensfall steht die Organisation ohne Begründung da. Nach Art. 12 der EU-KI-Verordnung müssen Hochrisiko-KI-Systeme relevante Ereignisse über die Lebensdauer des Systems automatisch protokollieren können. Das gilt grundsätzlich ab dem 2. Dezember 2027 für Systeme nach Art. 6 Abs. 2 und Anhang III und ab dem 2. August 2028 für Systeme nach Art. 6 Abs. 1 und Anhang I (Art. 113 Buchst. c).",
         next: "Cognitive Debt benennen. Die Lücke sichtbar machen, eine erste Inventur der KI-Entscheidungspfade.",
       },
       {
