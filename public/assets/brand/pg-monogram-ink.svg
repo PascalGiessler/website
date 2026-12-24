@@ -1,13 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 146" role="img" aria-label="Verbundene Initialen p und g">
-  <defs>
-    <clipPath id="pg-copper"><path d="M-10-10 H103 V57 L87 49 V160 H-10Z"/></clipPath>
-    <clipPath id="pg-ivory"><path d="M103-10 H200 V160 H87 V53 L103 61Z"/></clipPath>
-  </defs>
-  <g fill="none" stroke-width="16" stroke-linecap="butt" stroke-linejoin="round">
-    <path d="M15 55 A40 40 0 0 1 95 55 A40 40 0 0 0 175 55" stroke="#1A1814" clip-path="url(#pg-copper)"/>
-    <path d="M15 55 A40 40 0 0 1 95 55 A40 40 0 0 0 175 55" stroke="#1A1814" clip-path="url(#pg-ivory)"/>
-    <path d="M15 55 A40 40 0 0 0 77.943057 87.766082" stroke="#1A1814"/>
-    <path d="M112.056943 22.233918 A40 40 0 0 1 175 55 V90 A40 40 0 0 1 112.056943 122.766082" stroke="#1A1814"/>
-  </g>
-  <path fill="#1A1814" d="M7 7 H23 V138 H7 Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 165" role="img" aria-label="PG · Dr. Pascal Giessler · Ligatur">
+  <path fill="#1A1814" fill-rule="evenodd" d="M5 4H59C93 4 111 19 111 43C111 67 90 84 58 84H43V120C43 133 46 135 63 136V141H5V136C20 135 23 132 23 120V25C23 13 20 10 5 9ZM43 11V77H55C78 77 89 65 89 44C89 23 78 11 56 11Z"/>
+  <path fill="#1A1814" d="M154 52L156 85H151C146 68 137 60 117 59L119 53C131 53 141 56 146 59L151 52Z
+M91 83C83 94 82 105 82 110C82 139 96 155 119 155C128 155 135 152 140 149V124C140 115 138 113 122 112V107H172V112C161 113 159 115 159 124V149C148 156 131 162 116 162C84 162 62 142 62 111C62 103 64 95 67 91C76 90 84 87 91 83Z"/>
 </svg>

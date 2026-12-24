@@ -8,11 +8,12 @@ const viewBox = master.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
 if (!viewBox) throw new Error("Logo master needs a zero-origin viewBox");
 const width = Number(viewBox[1]);
 const height = Number(viewBox[2]);
-const side = Math.max(width, height);
-const icon = master
-  .replace(/viewBox="[^"]+"/, `viewBox="0 0 ${side} ${side}"`)
-  .replace(/(<svg\b[^>]*>)/, `$1\n  <rect width="${side}" height="${side}" rx="${side / 5}" fill="#0D0C0A" stroke="none"/>\n  <g transform="translate(${(side - width) / 2} ${(side - height) / 2})">`)
-  .replace("</svg>", "</g></svg>");
+// Keep the approved 50-unit mark centred on the 64-unit icon tile.
+const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#100F0D"/>
+  ${master.trim().replace("<svg ", '<svg x="7" y="7" width="50" height="50" ')}
+</svg>
+`;
 const ogTemplatePath = new URL("og-card-template.svg", import.meta.url);
 const ogTemplate = readFileSync(ogTemplatePath, "utf8");
 const markSlot = /<!-- brand-mark:start -->[\s\S]*?<!-- brand-mark:end -->/;
@@ -21,9 +22,9 @@ const ogMark = master.replace("<svg ", `<svg x="540" y="85" width="120" height="
 writeFileSync(ogTemplatePath, ogTemplate.replace(markSlot, `<!-- brand-mark:start -->\n  ${ogMark.trim()}\n  <!-- brand-mark:end -->`));
 const favicon = new URL("../public/favicon.svg", import.meta.url);
 writeFileSync(favicon, icon);
-const monochrome = (colour) => master.replace(/#D19360|#EEE9E0/g, colour);
+const monochrome = (colour) => master.replace(/#D99C68|#F6EFE3/g, colour);
 writeFileSync(new URL("pg-monogram-ink.svg", assetDir), monochrome("#1A1814"));
-writeFileSync(new URL("pg-monogram-ivory.svg", assetDir), monochrome("#EEE9E0"));
+writeFileSync(new URL("pg-monogram-ivory.svg", assetDir), monochrome("#F6EFE3"));
 
 function run(command, args) {
   const result = spawnSync(command, args, { encoding: "utf8" });
