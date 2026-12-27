@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Dr. Pascal Giessler: Principal AI &amp; AI Lead">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Dr. Pascal Giessler: Distinguished Expert &amp; AI Lead">
   <!--
     Composition note: Google's SERP thumbnail center-crops this 1200x630 card to a
     square (~x 285–915). All essential content is therefore centered and kept inside
@@ -30,7 +30,7 @@ M91 83C83 94 82 105 82 110C82 139 96 155 119 155C128 155 135 152 140 149V124C140
   <text x="600" y="238" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="22" font-weight="500" fill="#d49140" letter-spacing="0.3em" text-anchor="middle">DR. PASCAL GIESSLER</text>
 
   <!-- Main title — two centered lines for vertical rhythm -->
-  <text x="600" y="360" font-family="Cormorant, Georgia, 'Times New Roman', serif" font-size="80" font-weight="400" fill="#ede4d3" text-anchor="middle">Principal AI &amp;</text>
+  <text x="600" y="352" font-family="Cormorant, Georgia, 'Times New Roman', serif" font-size="57" font-weight="400" fill="#ede4d3" text-anchor="middle">Distinguished Expert &amp;</text>
   <text x="600" y="448" font-family="Cormorant, Georgia, 'Times New Roman', serif" font-size="80" font-weight="400" font-style="italic" fill="#d4b572" text-anchor="middle">AI Lead</text>
 
   <!-- Gold rule under the title -->

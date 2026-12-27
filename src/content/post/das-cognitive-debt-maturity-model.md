@@ -82,7 +82,7 @@ AI-Architektur, die der Organisation gehört: nachvollziehbar, exit-fähig, EU-a
 
 ---
 
-**Über den Autor:** Dr. Pascal Giessler ist Principal AI & AI Lead bei der Haufe Akademie. Er verantwortet die organisatorische AI-Transformation, arbeitet eng mit dem CTO zusammen und betreut strategische Initiativen. Mentor und strategischer Berater aus Freiburg.
+**Über den Autor:** Dr. Pascal Giessler ist Distinguished Expert & AI Lead bei der Haufe Akademie. Er verantwortet die organisatorische AI-Transformation, arbeitet eng mit dem CTO zusammen und betreut strategische Initiativen. Mentor und strategischer Berater aus Freiburg.
 
 ## Quellen
 

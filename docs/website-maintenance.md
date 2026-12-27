@@ -2,7 +2,7 @@
 
 ## Purpose and cadence
 
-Maintain Pascal’s positioning as Principal AI & AI Lead, Mentor and Strategic Advisor, with Ex-CTO and Stealth CEO as explicitly approved supporting roles on the website, with useful technical writing for AI leaders, CTOs and Engineering Leads. Check on Tuesday and Friday at 10:00 Europe/Berlin. Friday also reviews navigation, metadata, content age and any accessible analytics. This is periodic editorial maintenance of a static site, not a real-time news feed.
+Maintain Pascal’s positioning as Distinguished Expert & AI Lead, Mentor and Strategic Advisor, with Ex-CTO and Stealth CEO as explicitly approved supporting roles on the website, with useful technical writing for AI leaders, CTOs and Engineering Leads. Check on Tuesday and Friday at 10:00 Europe/Berlin. Friday also reviews navigation, metadata, content age and any accessible analytics. This is periodic editorial maintenance of a static site, not a real-time news feed.
 
 The recurring task is a heartbeat in the existing Codex conversation. Do not create a second task with the same purpose. Keep the existing Monday LinkedIn drafts and the daily 19:00 Europe/Berlin comment task unchanged. The comment cadence was changed by Pascal on 1 November 2026.
 
@@ -28,4 +28,8 @@ Run `npm run test:scripts` and `npm run build`; the latter includes `check-profi
 
 Log the actual source checks, changes, validation and any blocked access in `docs/maintenance/YYYY-MM-DD.md`. If nothing useful changed, record a no-change result without rewriting prose or public timestamps.
 
-Leave changes local and report them in the conversation. Do not commit, push or deploy without separate authorisation. Do not publish LinkedIn comments or posts from this maintenance task. Existing exact-comment approval rules still apply.
+Pascal authorised ongoing website maintenance and autonomous releases on 2026-12-28. Preserve the current title, PG monogram without an autograph and the confirmed DevOps Days talks. Improve clarity, accessibility and performance when a concrete issue warrants it.
+
+Before release, check the remote main branch and review exactly what will ship. Keep unrelated work, private notes and local logs out of the release. Test the actual release contents. Commit and push verified improvements to main through the existing GitHub Pages workflow. Never force-push. Check the workflow for that commit, then verify the affected live pages on pascal-giessler.de in both languages. Resolve failures when possible and report any remaining blocker. Skip deployment for an unchanged site or a log-only update.
+
+Report the result in the conversation. Do not publish LinkedIn comments or posts from this maintenance task. Existing exact-comment approval rules still apply.

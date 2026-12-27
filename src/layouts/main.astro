@@ -17,6 +17,7 @@ import Header from "../components/header.astro";
 import { getLangFromUrl, getLocalizedPath, isSingleLanguageRoute, useTranslations } from "../i18n/ui";
 import { personSchema } from "../data/entity";
 
+const isHome = ["/", "/de/", "/de"].includes(Astro.url.pathname);
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
@@ -30,7 +31,7 @@ const jsonLdBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 
 const metaTitle = title ? (title.includes("Pascal Giessler") ? title : `${title} | Pascal Giessler`) : t("meta.siteTitle");
 const metaDescription = description || t("meta.defaultDescription");
-const metaKeywords = keywords || "Pascal Giessler, Cognitive Debt, Cognitive Debt Maturity Model, souveräne KI, Sovereign AI, Agentic AI, Agentic Engineering, Agentic Harness, Loop Engineering, Context Engineering, AI-Native Transformation, Principal AI, AI Lead, AI Leadership, Mentor, Strategic Advisor, EU AI Act, GraphRAG, RAG, MCP, KI Strategie, KIT Karlsruhe, Freiburg, DACH, Deutschland";
+const metaKeywords = keywords || "Pascal Giessler, Cognitive Debt, Cognitive Debt Maturity Model, souveräne KI, Sovereign AI, Agentic AI, Agentic Engineering, Agentic Harness, Loop Engineering, Context Engineering, AI-Native Transformation, Distinguished Expert, AI Lead, AI Leadership, Mentor, Strategic Advisor, EU AI Act, GraphRAG, RAG, MCP, KI Strategie, KIT Karlsruhe, Freiburg, DACH, Deutschland";
 const siteOrigin = Astro.site ? Astro.site.origin : "https://pascal-giessler.de";
 const canonicalUrl = Astro.url.pathname === "/404/"
   ? new URL(getLocalizedPath(Astro.url.pathname, lang), siteOrigin).href
@@ -108,10 +109,10 @@ const person = personSchema(lang);
     <Fragment set:html={import.meta.env.HEADER_INJECT} />
   </head>
   <body class="antialiased">
-    <a class="skip-link" href="#main-content">{lang === "de" ? "Zum Inhalt springen" : "Skip to content"}</a>
-    <Header />
+    <a class="skip-link" href={isHome ? "#inhalt" : "#main-content"}>{lang === "de" ? "Zum Inhalt springen" : "Skip to content"}</a>
+    {!isHome && <Header />}
     <div id="main-content" tabindex="-1"><slot /></div>
-    <Footer />
+    {!isHome && <Footer />}
     <script src="../assets/js/main.js"></script>
     <Analytics />
     <Fragment set:html={import.meta.env.FOOTER_INJECT} />

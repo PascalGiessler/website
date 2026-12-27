@@ -1,521 +1,122 @@
 ---
 import "@fontsource/cormorant/500-italic.css";
+import "../assets/css/home.css";
 import LinkedInPosts from "./linkedin-posts.astro";
 import SubscribeCTA from "./subscribe-cta.astro";
 import ShiftComparison from "./shift-comparison.astro";
 import { linkedinPosts } from "../data/linkedin";
 import { PROFILE, ROLE, SUBSTACK } from "../data/entity";
-import { home } from "../data/home";
-
+import { talks } from "../data/talks";
 interface Props { lang: "en" | "de" }
 const { lang } = Astro.props;
-const c = home[lang];
 const de = lang === "de";
 const base = de ? "/de/" : "/";
 const planning = linkedinPosts.find(post => post.url.includes("7531590224070766592"));
 const refund = linkedinPosts.find(post => post.url.includes("7539200401204506625"));
-const lines = Array.from({length: 38}, (_, i) => i / 37);
+const newsletter = SUBSTACK[lang];
+const speaker = base + "speaker/";
+const paper = "https://www.thinkmind.org/articles/inttech_v9_n34_2016_1.pdf#page=6";
 ---
-<main class="home">
-  <div class="cover">
-    <div class="wrap hero">
-      <img class="portrait" src="/assets/images/photo_pascal_branded.png" width="500" height="500" fetchpriority="high" alt="Dr. Pascal Giessler" />
-      <svg class="engraving" viewBox="0 0 1600 470" aria-hidden="true" fill="none" stroke="#eba76c" stroke-width=".92">
-        {lines.map(t => <path opacity={.28 + .4*t} d={`M-40 ${373+112*t} C280 ${289+200*t} 573 ${554-157*t} 847 ${389+89*t} S1262 ${148+365*t} 1630 ${37+231*t}`} />)}
-      </svg>
-      <div class="kicker">{ROLE} · Haufe Akademie</div>
-      <div class="roles">{PROFILE[lang].entrepreneurialLine}</div>
-      <h1>{c.titleLead}<br /><em>{c.titleAccent}</em></h1>
-      <p>{c.standfirst}</p>
-      <div class="actions">
-        <a href="#fall" class="primary">{de ? "Zum Praxisfall" : "Explore the case"} <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v19M4 13l8 8 8-8"/></svg></a>
-        <a href="#vortrag" class="link">{de ? "Zum Vortrag" : "Preview the talk"}</a>
-      </div>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M2 12h20M12 2v20"/></symbol>
+</defs></svg>
+<header id="oben"><div class="wrap bar">
+  <a class="brand" href="#oben"><img src="/assets/brand/pg-monogram.svg" width="44" height="41" alt="" /><span>Dr. Pascal Giessler<small>{ROLE}</small></span></a>
+  <button id="menu" aria-label={de ? "Menü öffnen" : "Open menu"} aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M1 8H23M1 16H23"/></svg></button>
+  <nav id="nav" aria-label={de ? "Hauptnavigation" : "Main navigation"}>
+    <a href="#fall">{de ? "Praxis" : "Case study"}</a>
+    <a href="#texte">{de ? "Texte" : "Writing"}</a>
+    <a href="#vortrag">{de ? "Vorträge" : "Speaking"}</a>
+    <a href="#profil">{de ? "Über mich" : "About"}</a>
+    <a class="link" href="mailto:info@pascal-giessler.de">{de ? "Kontakt" : "Contact"} <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+    <a class="language" href={de ? "/" : "/de/"} lang={de ? "en" : "de"} aria-label={de ? "English" : "Deutsch"}>{de ? "EN" : "DE"}</a>
+  </nav>
+</div></header>
+<main id="inhalt" tabindex="-1">
+  <section class="hero"><div class="wrap">
+    <div class="art"><div class="print">
+      <img class="photo" src="/assets/images/photo_pascal_branded.png" width="500" height="500" fetchpriority="high" alt="Dr. Pascal Giessler" />
+    </div></div>
+    <div class="intro">
+      <h1>{de ? <>Wer <em>entscheidet,</em><br/>wenn KI arbeitet?</> : <>Who <em>decides</em><br/>when AI does<br/>the work?</>}</h1>
+      <p>{de ? "Wenn ein Agent die Planung übernimmt, will ich wissen, was das Team künftig selbst entscheiden darf. Sonst plant der Agent schneller und das Team wartet wie bisher auf die Freigabe." : "When an agent takes over planning, I want to know what the team can now decide for itself. Otherwise the agent draws up the plan faster and the team still waits for approval."}</p>
+      <a href="#fall" class="cta">{de ? "Zwei Schichtpläne vergleichen" : "Compare two shift plans"}<svg class="icon down" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v19M4 13l8 8 8-8"/></svg></a>
     </div>
-  </div>
-
-  <div class="wrap">
-    <section id="fall">
-      <div class="chapter">
-        <div class="kicker">{de ? "Kapazitätsplanung" : "Capacity planning"}</div>
-        <div class="text">
-          <h2>{de ? "Ich hätte ein anderes Verfahren gewählt." : "I would have chosen a different approach."}</h2>
-          <p>{de ? "Mir wäre ein klassisches Optimierungsverfahren aus dem Operations Research lieber gewesen. Ich wollte wissen, welche Eigenschaften des Plans wir formal nachweisen können." : "I favoured a conventional optimisation method from operations research. I wanted to know which properties of a plan we could prove."}</p>
-          <p>{de ? "Die agentische Lösung war schneller umzusetzen. Wir haben die Kapazitätsgrenzen technisch abgesichert. Unsere Evals zeigten für die geprüften Fälle eine akzeptable Lösungsgüte. Ich kann die Entscheidung nachvollziehen. Über das Wort „akzeptabel“ würde ich heute länger sprechen." : "We could ship the agent sooner, so we went with it. We enforced capacity limits in software. In the cases we evaluated, the agent produced acceptable plans. I understand the decision. Today I’d spend more time on the word ‘acceptable’."}</p>
-          {planning && <a class="link" href={planning.url}>{de ? "Mein Beitrag zur Entscheidung" : "My account of the decision (in German)"} <span aria-hidden="true">↗</span></a>}
-        </div>
+  </div></section>
+  <section id="fall"><div class="wrap split">
+    <div>
+      <h2>{de ? "Mein Favorit war ein klassisches Verfahren." : "I’d have picked a traditional solver."}</h2>
+      <p>{de ? "Für die Kapazitätsplanung wollte ich ein Optimierungsverfahren aus dem Operations Research. Mir war wichtig, welche Eigenschaften des Plans wir formal nachweisen können. Wir haben uns für einen Agenten entschieden, weil wir ihn schneller einsetzen konnten." : "For capacity planning I favoured an approach from operations research. I wanted to know which properties of a plan we could prove. We chose an agent because we could put it to work sooner."}</p>
+      <p>{de ? "Die Kapazitätsgrenzen haben wir technisch abgesichert. In unseren Evals waren die Pläne für die geprüften Fälle gut genug." : "We enforced capacity limits in software. The agent produced acceptable plans in the cases we evaluated."}</p>
+      <p>{de ? "Nehmen wir eine Fertigung als Beispiel. Ich würde das Team selbst umplanen lassen, solange es die Liefertermine und die vereinbarte Rüstzeit einhält. Müsste ein Kunde länger warten, würde ich den Vertrieb einbeziehen." : "Take a hypothetical factory. I’d let the team change the schedule as long as it meets delivery dates and stays within the agreed changeover time. If a customer would have to wait longer, I’d bring in Sales."}</p>
+      {planning && <a class="link" href={planning.url}>{de ? "Zur Kapazitätsplanung auf LinkedIn" : "Capacity planning on LinkedIn (German)"} <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>}
+    </div>
+    <ShiftComparison lang={lang} />
+  </div></section>
+  <section id="texte" class="wrap explore">
+    <h2>{de ? "Ausgewählte Texte" : "Selected writing"}</h2>
+    <a class="feature" href={base+"cognitive-debt/"}>
+      <span class="kind">Cognitive Debt</span>
+      <span class="title">{de ? "Wer kann den Plan noch erklären?" : "Who can still explain the plan?"}</span>
+      <svg class="icon" aria-hidden="true"><use href="#out"/></svg>
+      <p>{de ? "Wann wird die zweite Rüststunde überflüssig? Wenn das Team die Antwort nur noch vom Agenten bekommt, hat es Wissen verloren. Mit meinem Cognitive Debt Maturity Model prüfe ich, wie abhängig ein Team von seinem KI-System ist." : "When does the second changeover become unnecessary? If only the agent can answer, the team has lost knowledge. I use my Cognitive Debt Maturity Model to assess how much a team depends on its AI system."}</p>
+    </a>
+    <details id="genai">
+      <summary><span class="kind">GenAI Engineering</span><span class="title">{de ? "Wann der Agent keine Erstattung anstoßen darf" : "When the agent must leave a refund alone"}</span><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
+      <div class="more">
+        <p>{de ? "„Bitte den Versand erstatten.“ Dafür erwarte ich vom Sprachmodell einen Vorschlag, der nur die Versandkosten umfasst. Der Dienst prüft Betrag und Berechtigung anhand der Bestellung." : "“Please refund the shipping charge.” I expect the model to propose a refund for shipping alone. The service checks the amount and permissions against the order."}</p>
+        <p>{de ? <>„Bitte den Versand <strong>nicht</strong> erstatten.“ Jetzt darf das Modell keinen Erstattungsauftrag vorbereiten. Auch eine Erstattung des Warenwerts wäre falsch. Im Eval prüfe ich deshalb, welchen Werkzeugaufruf das Modell vorschlägt.</> : <>“Please <strong>don’t</strong> refund the shipping charge.” I expect no refund request. Excluding shipping doesn’t authorise a refund for the goods either. That’s why my evaluation checks the proposed tool call.</>}</p>
+        <p>{de ? "Im Integrationstest würde ich nach einer erlaubten Erstattung die Antwort des Zahlungsdienstes ausfallen lassen. Ein erneuter Aufruf mit derselben Vorgangs-ID darf keine zweite Zahlung auslösen." : "In an integration test I’d drop the response after the payment service processes an approved refund. Retrying with the same operation ID must never trigger a second payment."}</p>
+        {refund && <a class="link" href={refund.url}>{de ? "Zum Beitrag auf LinkedIn" : "Read on LinkedIn (German)"} <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>}
       </div>
-      <ShiftComparison lang={lang} />
-      <div class="chapter position">
-        <div class="kicker">{de ? "Meine Position" : "My view"}</div>
-        <p>{de ? "Der Vertrieb klärt mit dem Kunden, welcher Termin gilt. Die Produktion kennt die Kosten des Wechsels. Wer für den gesamten Auftrag verantwortlich ist, entscheidet, wann sich der Mehraufwand lohnt. Ein Agent darf eine bessere Bewertungsregel vorschlagen. Seine eigenen Maßstäbe ändern darf er nie." : "Sales agrees on the deadline with the customer. Production knows what a changeover costs. Whoever owns the order from start to finish decides when the extra work is worth it. I’d let an agent propose a better scoring rule. I’d never let it change the rule it’s scored against."}</p>
+    </details>
+    <details><summary><span class="kind">LinkedIn</span><span class="title">{de ? "Aktuelle Beiträge" : "Recent posts in German"}</span><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary><div class="more"><LinkedInPosts compact /></div></details>
+    <div id="newsletter">
+      <div><h3>{newsletter.name}</h3>
+        <p>{de ? "Auf Substack schreibe ich darüber, wie sich die Arbeit im Team verändert, wenn Agenten Aufgaben übernehmen. Wer darf die Regeln ändern, nach denen wir die Ergebnisse bewerten? Ich würde diese Entscheidung beim Team lassen." : "I write about what changes for a team when agents take on its work. Who gets to change the rules we use to judge the results? I’d keep that decision with the team."}</p>
+        <a class="link" href={base+"posts/"}>{de ? "Alle Texte" : "All writing"} →</a>
       </div>
-    </section>
-
-    <section class="chapter" id="genai">
-      <div class="kicker">GenAI Engineering</div>
-      <div class="text">
-        <h2>{de ? "Ein Wort ändert den Testfall." : "One word changes the test case."}</h2>
-        <p>{de ? "Nehmen wir an, ein Sprachmodell soll aus einer Supportanfrage einen Erstattungsauftrag vorbereiten. Für einen ersten Eval würde ich zwei fast identische Nachrichten verwenden." : "Suppose a language model drafts refund requests from support messages. I’d start the evaluation with two nearly identical messages."}</p>
-        <div class="review">
-          <details name="refund">
-            <summary>{de ? "„Bitte den Versand erstatten.“" : "“Please refund the shipping charge.”"}</summary>
-            <p>{de ? "Ich erwarte einen Vorschlag ausschließlich für die Versandkosten. Betrag und Berechtigung prüft der Dienst anhand der Bestellung. Das Modell hat keinen Zugriff auf die Zahlungsfunktion." : "I expect a proposal that covers shipping alone. The service checks the amount and permissions against the order. The model has no access to the payment operation."}</p>
-          </details>
-          <details name="refund">
-            <summary><span>{de ? <>„Bitte den Versand <mark>nicht</mark> erstatten.“</> : <>“Please <mark>don’t</mark> refund the shipping charge.”</>}</span></summary>
-            <p>{de ? "Ich erwarte keinen Erstattungsauftrag. Aus dem Ausschluss der Versandkosten folgt auch kein Auftrag, den Warenwert zu erstatten. Ein valides JSON mit der falschen Aktion würde bei mir durchfallen." : "I expect no refund request. Excluding shipping doesn’t authorise a refund for the goods either. Valid JSON with the wrong action fails this test."}</p>
-          </details>
-        </div>
-        <p>{de ? "Im Eval prüfe ich, welchen Werkzeugaufruf das Modell vorschlägt. Im Integrationstest lasse ich nach einer freigegebenen Erstattung die Antwort des Zahlungsdienstes ausfallen." : "The model evaluation checks the proposed tool call. In a separate integration test, I drop the payment service’s response after it processes an approved refund."}</p>
-        <p>{de ? "Der Workflow muss den Status der ursprünglichen Erstattung abfragen können. Für einen erneuten Aufruf verlange ich vom Zahlungsdienst, dass er dieselbe Vorgangs-ID erkennt. Der Test ist erst bestanden, wenn im Buchungsjournal genau eine Erstattung steht." : "The workflow needs a way to look up the original refund. On a retry, I require the payment service to recognise the same operation ID and prevent a duplicate. I check the ledger for exactly one refund."}</p>
-        {refund && <a class="link" href={refund.url}>{de ? "Zur Architektur der Erstattung" : "Refund architecture (in German)"} <span aria-hidden="true">↗</span></a>}
-      </div>
-    </section>
-
-    <section class="chapter" id="newsletter">
-      <div class="kicker">{de ? "Texte" : "Writing"}</div>
-      <div class="text">
-        <h2>{de ? <>Stack <em>und</em> Kalkül</> : SUBSTACK.en.name}</h2>
-        <p>{de ? "In meinem Newsletter schreibe ich darüber, wie sich Entscheidungen in Unternehmen verändern, wenn KI Arbeit übernimmt. Mich interessiert, was das für die Architektur der Software und für die Menschen bedeutet, die mit ihr arbeiten." : "I write about how teams build and evaluate AI systems. Which decisions can engineers encode in an API, and which ones need someone who understands the business?"}</p>
-        <SubscribeCTA inlineForm />
-        <LinkedInPosts compact />
-        <a class="link" href={base+"posts/"}>{de ? "Artikel und Essays" : "Articles and essays"} <span aria-hidden="true">→</span></a>
-      </div>
-    </section>
-
-    <section class="work" id="vortrag">
-      <div>
-        <div class="kicker">{de ? "Vortrag · 20 Minuten" : "Talk · 20 minutes"}</div>
-        <h2>{de ? <>Was darf ein Coding-Agent <em>neu entscheiden?</em></> : <>What can a coding agent <em>reconsider?</em></>}</h2>
-        <p>{de ? "Nehmen wir an, die Finanzabteilung gibt am Freitag den Abschluss frei. Am Montag korrigiert jemand eine Buchung. Welche Zahlen liefert jetzt der alte Downloadlink?" : "Suppose Finance signs off on the month-end close on Friday. On Monday someone corrects an entry. Which figures should Friday’s download link return?"}</p>
-        <div class="review">
-          <details name="export-choice">
-            <summary>{de ? "Den Abschluss vom Freitag" : "Friday’s approved file"}</summary>
-            <p>{de ? "Damit lässt sich später belegen, was die Finanzabteilung freigegeben hat. Ich würde im Test die Buchung ändern und über den alten Link wieder dieselbe Datei erwarten. Danach entziehe ich die Berechtigung. Der Link muss jetzt den Zugriff verweigern." : "This keeps a record of what Finance approved. I’d change the entry, open the link and check that the file is identical. Then I’d revoke access. The same link must now deny the download."}</p>
-          </details>
-          <details name="export-choice">
-            <summary>{de ? "Die korrigierten Zahlen vom Montag" : "Monday’s corrected figures"}</summary>
-            <p>{de ? "Für eine aktuelle Auswertung passt das. Soll der Link den freigegebenen Abschluss belegen, wäre die Korrektur an dieser Stelle falsch. Ich würde die neue Auswertung separat anbieten und den alten Stand unter seiner bisherigen Kennung behalten." : "That works for a live report. It breaks the promise if the link is meant to document the approved close. I’d offer a separate report and keep the original file under its existing ID."}</p>
-          </details>
-        </div>
-        <p>{de ? "Im Vortrag spielen wir dieses Architekturreview durch. Welche Zusage darf beim Austausch der Software auf keinen Fall verloren gehen?" : "In this talk we work through the architecture review together. Which promise must survive the rewrite?"}</p>
-        <div class="actions">
-          <a class="primary" href={"mailto:info@pascal-giessler.de?subject="+encodeURIComponent(de ? "Vortragsanfrage Coding-Agenten" : "Speaking enquiry about coding agents")}>{de ? "Vortrag anfragen" : "Enquire about this talk"} <span aria-hidden="true">↗</span></a>
-          <a class="link" href={base+"speaker/"}>{de ? "Ablauf" : "Outline"}</a>
-        </div>
-      </div>
-      <figure>
-        <img src="/assets/images/editorial/agent-engineering-model-960.webp"
-          srcset="/assets/images/editorial/agent-engineering-model-640.webp 640w, /assets/images/editorial/agent-engineering-model-960.webp 960w, /assets/images/editorial/agent-engineering-model-1440.webp 1440w"
-          sizes="(max-width: 780px) 89vw, (max-width: 1545px) 40vw, 612px"
-          width="1672" height="941" loading="lazy"
-          alt={de ? "Illustration eines Architekturmodells mit Messingschienen und dunklen Rahmen." : "Illustrated architectural model with brass tracks and graphite frames."} />
-      </figure>
-    </section>
-    <section id="profil" class="chapter">
-      <div class="kicker">{de ? "Über mich" : "About me"}</div>
-      <div class="text">
-        <h2>Dr. Pascal Giessler</h2>
-        <p>{PROFILE[lang].intro}</p>
-        <p>{PROFILE[lang].bio[1]}</p>
-        <p>{PROFILE[lang].bio[2]}</p>
-        <div class="actions">
-          <a class="link" href={base+"about/"}>{de ? "Mein Werdegang" : "My background"}</a>
-          <a class="link" href="https://www.linkedin.com/in/pgiessler/">{de ? "Auf LinkedIn verbinden" : "Connect on LinkedIn"} <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </section>
-    <nav class="archive" aria-label={de ? "Weitere Seiten" : "Explore"}>
-      <a href={base+"posts/"}>{de ? "Archiv" : "Archive"}</a>
-      <a href={base+"tools/"}>{de ? "Werkzeuge" : "Tools"}</a>
-      <a href={base+"links/"}>{de ? "Publikationen" : "Publications"}</a>
-    </nav>
-  </div>
+      <SubscribeCTA inlineForm />
+    </div>
+  </section>
+  <section id="vortrag" aria-labelledby="talk-title">
+    <div class="wrap history">
+      <h2 id="talk-title">{de ? "Vorträge" : "Speaking"}</h2>
+      <ul>{talks.map(t => <li><time datetime={t.year}>{t.year}</time>
+        <a href={speaker+"#"+t.id}><small>{t.event}</small><span lang="en">{t.title}</span><p>{t[lang]}</p><b>{de ? "Zum Vortrag" : "Talk details"} →</b></a></li>)}
+      </ul>
+    </div>
+    <div class="wrap talk"><div>
+      <div class="note">{de ? "Vortrag auf Anfrage · 20 Minuten" : "Available talk · 20 minutes"}</div>
+      <h3>{de ? "Was darf ein Coding-Agent neu entscheiden?" : "What can a coding agent decide?"}</h3>
+      <p>{de ? "Ein Coding-Agent schreibt den Export für den Monatsabschluss neu. Soll der alte Link nach einer Korrektur die aktuellen Zahlen zeigen oder die freigegebene Datei? Im Vortrag spielen wir das Architekturreview durch. Wir halten fest, welche Zusage der Test absichern soll und wer sie ändern darf." : "A coding agent rewrites the month-end export. After a correction, should the old link show the latest figures or the approved file? In a live architecture review we decide what the test must guarantee and who can change that commitment."}</p>
+      <div class="actions"><a class="link" href={speaker+"#review"}>{de ? "Ablauf ansehen" : "View the outline"} →</a><a class="plain" href={"mailto:info@pascal-giessler.de?subject="+encodeURIComponent(de?"Vortragsanfrage":"Speaking enquiry")}>{de ? "Vortrag anfragen" : "Enquire about a talk"}</a></div>
+    </div>
+    <figure class="spec"><figcaption>{de ? "Testfall für eine unveränderliche Kopie" : "Test case for a fixed copy"}</figcaption>
+      <dl>
+        <div><dt>{de ? "Freitag" : "Friday"}</dt><dd>{de ? "Die Finanzabteilung gibt die Datei frei." : "Finance approves the file."}</dd></div>
+        <div><dt>{de ? "Montag" : "Monday"}</dt><dd>{de ? "Jemand korrigiert eine Buchung." : "Someone corrects an entry."}</dd></div>
+        <div><dt>{de ? "Erwartung" : "Expected"}</dt><dd>{de ? "Der alte Link liefert weiterhin die Datei vom Freitag." : "The original link still returns Friday’s file."}</dd></div>
+      </dl>
+    </figure></div>
+  </section>
+  <section id="profil"><div class="wrap bio">
+    <div><h2>Dr. Pascal Giessler</h2><small>{PROFILE[lang].entrepreneurialLine}</small></div>
+    <div>
+      <p>{de ? <>Als {ROLE} verantworte ich bei der Haufe Akademie die organisatorische AI-Transformation. Ich arbeite eng mit dem CTO zusammen und betreue strategische Initiativen. Außerdem bin ich Mentor und strategischer Berater.</> : <>As {ROLE} at Haufe Akademie, I lead organisational AI transformation, work closely with the CTO and support strategic initiatives. I also work as a mentor and strategic advisor.</>}</p>
+      <p>{de ? <>2016 habe ich mit Kollegen eine <a class="source" href={paper}>Checkliste für REST-APIs</a> veröffentlicht. Heute beschäftigt mich eine verwandte Frage. Woher weiß ein Agent, was ein Aufruf fachlich bewirkt?</> : <>In 2016, my co-authors and I published a <a class="source" href={paper}>checklist for REST APIs</a>. Today I’m interested in a related question. How does an agent know what an API call actually does to a customer’s order?</>}</p>
+      <div class="actions"><a class="link" href={base+"about/"}>{de ? "Mein Werdegang" : "My background"} →</a><a class="plain" href="https://www.linkedin.com/in/pgiessler/">LinkedIn ↗</a><a class="plain" href="mailto:info@pascal-giessler.de">{de ? "E-Mail" : "Email"}</a></div>
+    </div>
+  </div></section>
 </main>
-<style>
-  .home {
-    --ink: #0d0c0a;
-    --fg: #f4efe5;
-    --quiet: #c6c0b7;
-    --c: #efae77;
-    --line: #39342d;
-    --serif: Cormorant, Georgia, serif;
-    color: var(--fg);
-    background: var(--ink);
-    font:
-      400 18px/1.53 Outfit,
-      sans-serif;
-  }
-  a {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    min-height: 44px;
-    color: inherit;
-    text-decoration: none;
-  }
-  a:hover {
-    color: var(--c);
-  }
-  .actions,
-  .archive {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-  }
-  .archive {
-    gap: 1.75rem;
-    padding-top: 2rem;
-    font-size: 1rem;
-  }
-  .roles {
-    margin: 0.45rem 0 0 54px;
-    font-size: 0.95rem;
-    color: var(--quiet);
-  }
-  .position {
-    margin-top: 42px;
-  }
-  .position p {
-    max-width: 60ch;
-  }
-  .portrait {
-    height: auto;
-    max-width: none;
-    pointer-events: none;
-  }
-  mark {
-    color: var(--c);
-    background: transparent;
-    font-weight: 500;
-  }
-  .text .review p {
-    margin: 0;
-  }
-  .actions .link {
-    margin: 0;
-  }
-  h1,
-  h2,
-  h3,
-  p,
-  figure {
-    margin: 0;
-  }
-  h1,
-  h2,
-  h3 {
-    font: 500 clamp(43px, 5.2vw, 79px)/1 var(--serif);
-    letter-spacing: -0.043em;
-    text-wrap: balance;
-  }
-  em {
-    font-family: var(--serif);
-    color: var(--c);
-    font-weight: 500;
-  }
-  .wrap {
-    width: min(88%, 1360px);
-    margin: auto;
-  }
-  .cover {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    border-bottom: 1px solid var(--line);
-  }
-  .hero {
-    padding-block: clamp(88px, 8.5vw, 154px) clamp(110px, 10.2vw, 172px);
-    position: relative;
-  }
-  .portrait {
-    position: absolute;
-    bottom: -3%;
-    right: -9%;
-    width: 69%;
-    z-index: -2;
-    mask-image: radial-gradient(ellipse 52% 64% at 50% 56%, #000 29%, transparent 93%);
-    filter: grayscale(0.86) sepia(0.17) contrast(1.02) brightness(0.86);
-  }
-  .engraving {
-    position: absolute;
-    bottom: -1px;
-    width: 129%;
-    left: -13%;
-    z-index: -1;
-    pointer-events: none;
-    overflow: visible;
-  }
-  .kicker,
-  .meta {
-    font:
-      400 12px/1.5 "JetBrains Mono",
-      monospace;
-    text-transform: uppercase;
-    letter-spacing: 0.105em;
-    color: var(--c);
-  }
-  .kicker {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-  .kicker:before {
-    content: "";
-    display: block;
-    width: 40px;
-    height: 1px;
-    background: var(--c);
-  }
-  h1 {
-    font-size: clamp(62px, 7.3vw, 115px);
-    line-height: 0.96;
-    letter-spacing: -0.052em;
-    margin: 28px 0 29px;
-  }
-  h1 em {
-    letter-spacing: -0.054em;
-  }
-  .hero p {
-    font-size: clamp(18px, 1.52vw, 23px);
-    line-height: 1.48;
-    color: #d4cfc5;
-    max-width: min(47%, 535px);
-    text-wrap: pretty;
-  }
-  .actions {
-    gap: 28px;
-    margin-top: 35px;
-    font-size: 16px;
-  }
-  .link {
-    border-bottom: 1px solid #8e7357;
-    line-height: 1.25;
-    gap: 18px;
-    font-size: 16px;
-  }
-  .primary {
-    padding: 0 23px;
-    min-height: 54px;
-    background: var(--c);
-    color: var(--ink);
-    font-weight: 500;
-    gap: 24px;
-    transition: background 0.25s;
-  }
-  .primary:hover {
-    color: #090706;
-    background: #ffca9b;
-  }
-  .arrow {
-    width: 20px;
-    height: 20px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.5;
-    flex: none;
-    transition: transform 0.25s;
-  }
-  a:hover .arrow {
-    transform: translate(2px, -2px);
-  }
-  section {
-    padding-block: clamp(76px, 8vw, 126px);
-    border-bottom: 1px solid var(--line);
-  }
-  .chapter {
-    display: grid;
-    grid-template-columns: 30% 1fr;
-    gap: 3%;
-  }
-  .chapter .kicker {
-    align-self: start;
-    margin-top: 12px;
-  }
-  .text {
-    max-width: 740px;
-    min-width: 0;
-  }
-  p {
-    color: var(--quiet);
-    text-wrap: pretty;
-  }
-  .text p {
-    max-width: 60ch;
-    margin-top: 24px;
-  }
-  .text > .link {
-    margin-top: 20px;
-  }
-  .work {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10%;
-    align-items: center;
-  }
-  .work h2 {
-    margin-block: 28px;
-    font-size: clamp(42px, 4.6vw, 72px);
-  }
-  .review {
-    margin-block: 22px;
-    border-block-start: 1px solid var(--line);
-  }
-  details {
-    border-block-end: 1px solid var(--line);
-  }
-  summary {
-    list-style: none;
-    padding: 15px 0;
-    cursor: pointer;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-  }
-  summary::-webkit-details-marker {
-    display: none;
-  }
-  summary:after {
-    content: "+";
-    color: var(--c);
-    font: 500 27px/1 Outfit;
-  }
-  details[open] summary:after {
-    content: "−";
-  }
-  details[open] summary,
-  summary:hover {
-    color: var(--c);
-  }
-  details p {
-    font-size: 17px;
-    padding-bottom: 22px;
-  }
-  .work p {
-    max-width: 56ch;
-  }
-  figure img {
-    width: 100%;
-    display: block;
-  }
-
-  @media (max-width: 980px) {
-    .hero p {
-      max-width: 51%;
-    }
-    .portrait {
-      width: 83%;
-      right: -16%;
-      bottom: -1%;
-    }
-    .chapter {
-      grid-template-columns: 24% 1fr;
-    }
-    h1 {
-      font-size: 7.7vw;
-    }
-    .actions {
-      gap: 18px;
-    }
-    .link,
-    .actions a {
-      font-size: 15px;
-    }
-  }
-  @media (max-width: 780px) {
-    .chapter,
-    .work {
-      display: block;
-    }
-    .roles {
-      margin-left: 38px;
-      font-size: 0.88rem;
-    }
-    .text h2,
-    .work h2 {
-      margin-top: 21px;
-    }
-    .work figure {
-      margin-top: 30px;
-    }
-    .position p {
-      margin-top: 18px;
-    }
-    .hero {
-      padding: 46px 0 0;
-      display: flex;
-      flex-direction: column;
-    }
-    h1 {
-      font-size: 12vw;
-      margin: 22px 0;
-    }
-    .hero p {
-      max-width: 520px;
-      font-size: 17px;
-    }
-    .kicker,
-    .meta {
-      font-size: 11px;
-      letter-spacing: 0.06em;
-    }
-    .kicker:before {
-      width: 24px;
-    }
-    .actions {
-      margin-top: 25px;
-      gap: 20px;
-    }
-    .actions .primary {
-      padding: 0 15px;
-      min-height: 48px;
-      gap: 10px;
-    }
-    .portrait {
-      position: relative;
-      order: 3;
-      align-self: center;
-      right: auto;
-      bottom: auto;
-      width: min(144%, 720px);
-      margin-top: max(-16vw, -99px);
-      margin-bottom: max(-30vw, -165px);
-      mask-image: radial-gradient(ellipse 49% 53% at 50% 52%, black 29%, transparent 91%);
-    }
-    .engraving {
-      width: 187%;
-      left: -50%;
-    }
-    .wrap {
-      width: 89%;
-    }
-  }
-  @media (max-width: 420px) {
-    .actions {
-      gap: 14px;
-    }
-    .actions a {
-      font-size: 14px;
-    }
-    .actions .link {
-      gap: 6px;
-    }
-    .actions .primary {
-      padding: 0 11px;
-    }
-    .actions .arrow {
-      width: 16px;
-    }
-    .actions {
-      flex-wrap: wrap;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .arrow {
-      transition: none;
-    }
-  }
-</style>
+<footer><div class="wrap foot">
+  <a href="#oben"><img src="/assets/brand/pg-monogram.svg" alt="" width="32" height="30"/>Dr. Pascal Giessler</a>
+  <a href={base+"series/"}>{de ? "Serien" : "Series"}</a>
+  <a href={base+"glossary/"}>{de ? "Glossar" : "Glossary"}</a>
+  <a href={base+"tools/"}>Tools</a>
+  <a href={base+"links/"}>{de ? "Publikationen" : "Publications"}</a>
+  <a lang={de?"en":"de"} href={de?"/":"/de/"}>{de ? "English" : "Deutsch"}</a>
+  <a href={base+"impressum/"}>{de ? "Impressum" : "Legal notice"}</a>
+</div></footer>
+<script src="../assets/js/home.js"></script>

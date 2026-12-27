@@ -1,15 +1,15 @@
 // Shared public identity for the website. Role and responsibility confirmed by Pascal
-// on 2026-10-25. These current facts take precedence over older Brand-OS bios.
+// on 2026-10-25, title updated in December 2026. These current facts take precedence over older Brand-OS bios.
 // Keep visible copy, metadata and structured data on this shared profile.
 
 export const SITE = "https://pascal-giessler.de";
 
-export const ROLE = "Principal AI & AI Lead";
+export const ROLE = "Distinguished Expert & AI Lead";
 export const PROFILE = {
   "en": {
-    "siteTitle": "Dr. Pascal Giessler | Principal AI & AI Lead",
-    "description": "Dr. Pascal Giessler is Principal AI & AI Lead at Haufe Akademie, responsible for organisational AI transformation. He has founded two companies, previously served as CTO and is a Stealth CEO, mentor and strategic advisor based in Freiburg, Germany.",
-    "roleLine": "Principal AI & AI Lead · Mentor & Strategic Advisor",
+    "siteTitle": "Dr. Pascal Giessler | Distinguished Expert & AI Lead",
+    "description": "Dr. Pascal Giessler is Distinguished Expert & AI Lead at Haufe Akademie, responsible for organisational AI transformation. He has founded two companies, previously served as CTO and is a Stealth CEO, mentor and strategic advisor based in Freiburg, Germany.",
+    "roleLine": "Distinguished Expert & AI Lead · Mentor & Strategic Advisor",
     "intro": "At Haufe Akademie, I lead organisational AI transformation, work closely with the CTO and support strategic initiatives. When an agent takes on a task, I want to know which decisions the team can now make for itself.",
     "bio": [
       "In GenAI systems, I look at what a model can infer from a request and what the API must verify independently. I design evaluations around cases where a small change in wording should lead to a different action.",
@@ -22,9 +22,9 @@ export const PROFILE = {
     "entrepreneurialLine": "Stealth CEO · 2× Founder · Ex-CTO"
   },
   "de": {
-    "siteTitle": "Dr. Pascal Giessler | Principal AI & AI Lead",
-    "description": "Dr. Pascal Giessler ist Principal AI & AI Lead bei der Haufe Akademie und verantwortet die organisatorische AI-Transformation. Er hat zweimal gegründet, war CTO und ist heute auch Stealth CEO, Mentor und strategischer Berater. Er lebt in Freiburg.",
-    "roleLine": "Principal AI & AI Lead · Mentor & Strategischer Berater",
+    "siteTitle": "Dr. Pascal Giessler | Distinguished Expert & AI Lead",
+    "description": "Dr. Pascal Giessler ist Distinguished Expert & AI Lead bei der Haufe Akademie und verantwortet die organisatorische AI-Transformation. Er hat zweimal gegründet, war CTO und ist heute auch Stealth CEO, Mentor und strategischer Berater. Er lebt in Freiburg.",
+    "roleLine": "Distinguished Expert & AI Lead · Mentor & Strategischer Berater",
     "intro": "Bei der Haufe Akademie verantworte ich die organisatorische AI-Transformation, arbeite eng mit dem CTO zusammen und betreue strategische Initiativen. Wenn ein Agent Arbeit übernimmt, interessiert mich besonders, was das Team künftig selbst entscheiden kann.",
     "bio": [
       "Bei GenAI-Systemen interessiert mich, was ein Sprachmodell aus einer Anfrage ableiten kann und was die API selbst prüfen muss. Für die Evaluation wähle ich Fälle, bei denen ein einziges Wort die zulässige Aktion verändert.",
@@ -153,7 +153,7 @@ export const canonicalFaq: Record<"en" | "de", Faq[]> = {
   "en": [
     {
       "q": "Who is Pascal Giessler?",
-      "a": "Dr. Pascal Giessler is Principal AI & AI Lead at Haufe Akademie, responsible for organisational AI transformation. He has founded two companies, previously served as CTO and is a Stealth CEO, mentor and strategic advisor based in Freiburg, Germany."
+      "a": "Dr. Pascal Giessler is Distinguished Expert & AI Lead at Haufe Akademie, responsible for organisational AI transformation. He has founded two companies, previously served as CTO and is a Stealth CEO, mentor and strategic advisor based in Freiburg, Germany."
     },
     {
       "q": "What does his work as an AI Lead involve?",
@@ -175,7 +175,7 @@ export const canonicalFaq: Record<"en" | "de", Faq[]> = {
   "de": [
     {
       "q": "Wer ist Pascal Giessler?",
-      "a": "Dr. Pascal Giessler ist Principal AI & AI Lead bei der Haufe Akademie und verantwortet die organisatorische AI-Transformation. Er hat zweimal gegründet, war CTO und ist heute auch Stealth CEO, Mentor und strategischer Berater. Er lebt in Freiburg."
+      "a": "Dr. Pascal Giessler ist Distinguished Expert & AI Lead bei der Haufe Akademie und verantwortet die organisatorische AI-Transformation. Er hat zweimal gegründet, war CTO und ist heute auch Stealth CEO, Mentor und strategischer Berater. Er lebt in Freiburg."
     },
     {
       "q": "Was umfasst seine Arbeit als AI Lead?",

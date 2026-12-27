@@ -1,5 +1,18 @@
-/** Published posts only. Dates and URLs checked against Buffer and LinkedIn. */
+/** Published posts only. Verify dates and URLs against the original LinkedIn posts. */
 export const linkedinPosts = [
+  {
+    published: "2026-12-24",
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7541737144185335808/",
+    language: "de",
+    de: {
+      title: "Warum die Annahmequote beim Code-Review täuschen kann",
+      summary: "Nehmen wir an, ein Team ändert Variablennamen sofort und verschiebt fehlende Berechtigungsprüfungen ins Backlog. Lässt der KI-Reviewer die Warnungen weg, kann seine Annahmequote steigen. Vor einem Update würde ich beide Versionen dieselben Pull Requests prüfen lassen. Übersieht die neue Version einen kritischen Fehler, den die alte erkannt hat, bleibe ich bei der alten.",
+    },
+    en: {
+      title: "Why acceptance rates can mislead in code review",
+      summary: "Suppose a team renames variables right away but adds warnings about missing permission checks to its backlog. An AI reviewer could raise its acceptance rate by dropping those warnings. Before upgrading, I’d run both versions on the same pull requests. If the new one misses a critical bug the old one caught, I’d keep the old one.",
+    },
+  },
   {
     published: "2026-12-22",
     url: "https://www.linkedin.com/feed/update/urn:li:share:7541012349617627136/",

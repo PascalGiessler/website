@@ -40,7 +40,7 @@ export const pillar: Record<"en" | "de", PillarContent> = {
     titleLead: "Cognitive",
     titleAccent: "Debt",
     standfirst:
-      "The interest on AI you cannot explain. What the term means, why it is not technical debt, and how to measure how much of it your organisation is carrying.",
+      "A team follows an AI recommendation. A deadline changes the next day. Can anyone explain whether the recommendation still holds?",
     definitionHeading: "The definition",
     definition:
       "Cognitive Debt is the slow erosion of an organisation's judgment when AI systems produce decisions no one can any longer explain or check. Like technical debt it stays invisible, until the interest comes due as liability, compliance gaps, and lost competence.",
@@ -49,7 +49,7 @@ export const pillar: Record<"en" | "de", PillarContent> = {
       "Technical debt sits in the code; Cognitive Debt sits in the judgment. Code debt you repay with refactoring. Cognitive Debt you repay by watching your organisation forget how to assess its own AI output, a more expensive and less reversible loan. And unlike code debt, it never appears in a backlog. That is precisely why it needs an instrument before the interest falls due.",
     modelHeading: "The Cognitive Debt Maturity Model",
     modelIntro:
-      "The CDMM makes the otherwise invisible loan measurable: five levels, from black-box dependent to sovereign. An organisation does not climb by adding models. It climbs by one architecture decision per level, from we trust the output to we can explain, audit and exit every output.",
+      "I use five levels to examine one decision at a time. Can the team reconstruct it, check it and keep working if it loses access to the provider? Different teams in the same organisation may give very different answers.",
     levels: [
       {
         level: "Level 0",
@@ -118,7 +118,7 @@ export const pillar: Record<"en" | "de", PillarContent> = {
     titleLead: "Cognitive",
     titleAccent: "Debt",
     standfirst:
-      "Die Zinsen auf KI, die niemand erklären kann. Was der Begriff bedeutet, warum er nicht technische Schuld ist, und wie sich messen lässt, wie viel davon Ihre Organisation trägt.",
+      "Ein Team übernimmt den Vorschlag einer KI. Am nächsten Tag ändert sich der Liefertermin. Kann noch jemand erklären, ob der Vorschlag weiterhin sinnvoll ist?",
     definitionHeading: "Die Definition",
     definition:
       "Cognitive Debt ist die schleichende Erosion der Urteilsfähigkeit einer Organisation, wenn KI-Systeme Entscheidungen produzieren, die niemand mehr nachvollziehen oder prüfen kann. Wie technische Schuld bleibt sie unsichtbar, bis die Zinsen als Haftung, Compliance-Lücke und Kompetenzverlust fällig werden.",
@@ -127,7 +127,7 @@ export const pillar: Record<"en" | "de", PillarContent> = {
       "Technische Schuld sitzt im Code, Cognitive Debt sitzt im Urteilsvermögen. Code-Schuld bezahlt man mit Refactoring. Cognitive Debt bezahlt man damit, dass die Organisation verlernt, ihre eigenen KI-Ergebnisse zu beurteilen: ein teurerer, schwerer reversibler Kredit. Und anders als Code-Schuld taucht sie in keinem Backlog auf. Genau deshalb braucht es ein Messinstrument, bevor die Zinsen fällig werden.",
     modelHeading: "Das Cognitive Debt Maturity Model",
     modelIntro:
-      "Das CDMM macht den sonst unsichtbaren Kredit messbar: fünf Reifegrade, von Black-Box-abhängig bis souverän. Eine Organisation steigt nicht durch mehr Modelle. Sie steigt durch eine Architektur-Entscheidung pro Stufe, von „wir vertrauen der Ausgabe“ zu „wir können jede Ausgabe erklären, prüfen und verlassen“.",
+      "Mit den fünf Stufen meines Modells betrachte ich jeweils eine konkrete Entscheidung. Kann das Team sie nachvollziehen, prüfen und bei einem Anbieterwechsel weiter selbst treffen? Die Antwort kann schon in der Nachbarabteilung anders ausfallen.",
     levels: [
       {
         level: "Level 0",
